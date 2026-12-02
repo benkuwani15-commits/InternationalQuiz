@@ -59,14 +59,14 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <div class="globe-card">
 <div class="globe"><span class="lat"></span><i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i><i class="pin p4"></i></div>
 <div class="float f1"><strong>12</strong> knowledge topics</div>
-<div class="float f2"><strong>80+</strong> starter questions</div>
+<div class="float f2"><strong>130+</strong> starter questions</div>
 <div class="float f3"><strong>XP + badges</strong> keep learning</div>
 </div>
 </section>
 
 <section class="container stats">
 <div class="stat"><b>12</b><span>Knowledge categories</span></div>
-<div class="stat"><b>80+</b><span>Questions included</span></div>
+<div class="stat"><b>130+</b><span>Questions included</span></div>
 <div class="stat"><b>10</b><span>Achievements</span></div>
 <div class="stat"><b>∞</b><span>Replayable quizzes</span></div>
 </section>
@@ -100,12 +100,12 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 </section></main>
 
 <main id="profile" class="hidden"><section class="container section">
-<div class="section-head"><div><h2>Your WorldWise profile</h2><p>Your progress is stored in this browser until real account sync is connected.</p></div><button class="secondary" onclick="showHome()">← Home</button></div>
+<div class="section-head"><div><h2>Your WorldWise profile</h2><p>Your profile and quiz progress are saved to your WorldWise account.</p></div><button class="secondary" onclick="showHome()">← Home</button></div>
 <div id="profileContent"></div>
 </section></main>
 
 <main id="leaderboard" class="hidden"><section class="container section">
-<div class="section-head"><div><h2>Leaderboard</h2><p>Local profiles on this device.</p></div></div><div class="panel" id="leaderboardContent"></div>
+<div class="section-head"><div><h2>Leaderboard</h2><p>Your WorldWise progress on this device.</p></div></div><div class="panel" id="leaderboardContent"></div>
 </section></main>
 
 <main id="auth" class="hidden"><section class="container">
@@ -117,7 +117,11 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
 <div id="toast" class="toast hidden"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL="https://gtshqlmszkppkberjtoy.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_HP8-KyxZBtNLZsxQCMniWg_GdEoSBjb";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const categories=[
 {id:'geography',icon:'🗺️',name:'Geography',desc:'Continents, oceans, borders, mountains and places.'},
 {id:'capitals',icon:'🏛️',name:'Capitals',desc:'Test your knowledge of cities that lead nations.'},
@@ -234,6 +238,92 @@ continents:[
 ]
 };
 
+// Additional question set: five new questions for every topic.
+banks.geography.push(
+['Which country is home to the Okavango Delta?', ['Botswana', 'Zambia', 'Angola', 'Namibia'], 0, 'The Okavango Delta is a major inland delta in Botswana.', 'medium'],
+['What is the deepest ocean trench?', ['Tonga Trench', 'Mariana Trench', 'Java Trench', 'Puerto Rico Trench'], 1, 'The Mariana Trench contains the deepest known ocean point.', 'hard'],
+['Which African lake is the largest by surface area?', ['Lake Tanganyika', 'Lake Malawi', 'Lake Victoria', 'Lake Turkana'], 2, 'Lake Victoria is Africa’s largest lake by surface area.', 'medium'],
+['Which country has the most natural lakes?', ['Canada', 'Finland', 'Russia', 'Brazil'], 0, 'Canada has more lakes than any other country.', 'medium'],
+['The Danube River empties into which sea?', ['Black Sea', 'Red Sea', 'Baltic Sea', 'North Sea'], 0, 'The Danube flows into the Black Sea.', 'medium']
+);
+banks.capitals.push(
+['What is the capital of Zambia?', ['Ndola', 'Kitwe', 'Lusaka', 'Livingstone'], 2, 'Lusaka is the capital of Zambia.', 'easy'],
+['What is the capital of Iceland?', ['Oslo', 'Reykjavík', 'Helsinki', 'Copenhagen'], 1, 'Reykjavík is Iceland’s capital.', 'easy'],
+['What is the capital of South Korea?', ['Busan', 'Incheon', 'Seoul', 'Daegu'], 2, 'Seoul is the capital of South Korea.', 'easy'],
+['What is the capital of Peru?', ['Cusco', 'Lima', 'Quito', 'La Paz'], 1, 'Lima is Peru’s capital.', 'easy'],
+['What is the capital of Türkiye?', ['Istanbul', 'Izmir', 'Ankara', 'Antalya'], 2, 'Ankara is Türkiye’s capital.', 'medium']
+);
+banks.flags.push(
+['Which country’s flag features a cedar tree?', ['Lebanon', 'Jordan', 'Egypt', 'Algeria'], 0, 'Lebanon’s flag has a green cedar tree in its centre.', 'easy'],
+['Which country has a flag with a large yellow star on a red background?', ['Vietnam', 'China', 'Turkey', 'Morocco'], 0, 'Vietnam’s national flag has a yellow five-pointed star on red.', 'easy'],
+['Which country’s flag includes a white cross on a red background?', ['Switzerland', 'Austria', 'Poland', 'Monaco'], 0, 'Switzerland’s flag has a white cross on a red square.', 'medium'],
+['Which country has a flag with a black, red and yellow horizontal tricolour?', ['Belgium', 'Germany', 'Spain', 'Netherlands'], 1, 'Germany’s flag has black, red and gold horizontal bands.', 'easy'],
+['Which country has a green, white and orange vertical tricolour?', ['Ireland', 'Italy', 'Mexico', 'Hungary'], 0, 'Ireland’s flag has green, white and orange vertical bands.', 'easy']
+);
+banks.culture.push(
+['The traditional tea ceremony known as chanoyu is associated with which country?', ['Japan', 'China', 'India', 'Thailand'], 0, 'Chanoyu is the Japanese tea ceremony.', 'medium'],
+['Flamenco music and dance are strongly associated with which country?', ['Portugal', 'Spain', 'Greece', 'Italy'], 1, 'Flamenco is strongly associated with Andalusia in Spain.', 'easy'],
+['The celebration of Songkran is associated with which country?', ['Thailand', 'Nepal', 'Laos', 'Cambodia'], 0, 'Songkran is the traditional Thai New Year festival.', 'medium'],
+['The kilt is a traditional garment associated with which country?', ['Scotland', 'Norway', 'France', 'Austria'], 0, 'The kilt is a traditional garment strongly associated with Scotland.', 'easy'],
+['The Maasai people are mainly associated with which two countries?', ['Kenya and Tanzania', 'Ghana and Togo', 'Egypt and Libya', 'Zambia and Malawi'], 0, 'Maasai communities are mainly found in Kenya and Tanzania.', 'medium']
+);
+banks.history.push(
+['Who was the first president of independent Zambia?', ['Kenneth Kaunda', 'Levy Mwanawasa', 'Frederick Chiluba', 'Rupiah Banda'], 0, 'Kenneth Kaunda became Zambia’s first president at independence in 1964.', 'easy'],
+['The ancient city of Timbuktu is in which country?', ['Mali', 'Niger', 'Chad', 'Senegal'], 0, 'Timbuktu is a historic city in Mali.', 'medium'],
+['Which ancient civilization built the pyramids at Giza?', ['Ancient Egyptians', 'Romans', 'Persians', 'Greeks'], 0, 'The pyramids at Giza were built in ancient Egypt.', 'easy'],
+['The Berlin Wall fell in which year?', ['1989', '1975', '1991', '1961'], 0, 'The Berlin Wall opened in November 1989.', 'medium'],
+['The Great Wall is located in which country?', ['China', 'Japan', 'Mongolia', 'South Korea'], 0, 'The Great Wall is a historic series of fortifications in China.', 'easy']
+);
+banks.food.push(
+['Jollof rice is especially popular in which region?', ['West Africa', 'East Asia', 'Northern Europe', 'South America'], 0, 'Jollof rice is popular across several West African countries.', 'easy'],
+['What is the main ingredient in hummus?', ['Chickpeas', 'Lentils', 'Rice', 'Potatoes'], 0, 'Traditional hummus is made mainly from chickpeas.', 'easy'],
+['Which country is especially associated with tacos?', ['Mexico', 'Canada', 'Portugal', 'Japan'], 0, 'Tacos are a well-known part of Mexican cuisine.', 'easy'],
+['Nshima, a staple food in Zambia, is commonly made from what?', ['Maize meal', 'Wheat flour', 'Rice flour', 'Cassava leaves'], 0, 'Nshima is commonly prepared from maize meal.', 'easy'],
+['Which spice gives many dishes their bright yellow colour?', ['Turmeric', 'Cinnamon', 'Pepper', 'Cloves'], 0, 'Turmeric contains a yellow pigment called curcumin.', 'medium']
+);
+banks.wildlife.push(
+['Which bird is known for its ability to mimic human speech?', ['Parrot', 'Ostrich', 'Penguin', 'Flamingo'], 0, 'Some parrot species can imitate sounds, including human speech.', 'easy'],
+['What is the largest animal on Earth?', ['Blue whale', 'African elephant', 'Whale shark', 'Giraffe'], 0, 'The blue whale is the largest known animal.', 'easy'],
+['Which animal is a symbol of Australia and moves by hopping?', ['Kangaroo', 'Panda', 'Lemur', 'Bison'], 0, 'Kangaroos are marsupials native to Australia.', 'easy'],
+['Which big cat is known for its black spots and rosette markings?', ['Leopard', 'Lion', 'Cheetah', 'Tiger'], 0, 'Leopards have distinctive rosette-shaped markings.', 'medium'],
+['What type of animal is a Komodo dragon?', ['Lizard', 'Snake', 'Crocodile', 'Turtle'], 0, 'The Komodo dragon is the world’s largest living lizard.', 'medium']
+);
+banks.landmarks.push(
+['The Statue of Liberty is in which country?', ['United States', 'Canada', 'France', 'United Kingdom'], 0, 'The Statue of Liberty stands in New York Harbor in the United States.', 'easy'],
+['The Acropolis is a famous historic site in which city?', ['Athens', 'Rome', 'Istanbul', 'Cairo'], 0, 'The Acropolis is an ancient citadel in Athens, Greece.', 'medium'],
+['Mount Kilimanjaro is located in which country?', ['Tanzania', 'Kenya', 'Uganda', 'Rwanda'], 0, 'Mount Kilimanjaro is in northeastern Tanzania.', 'easy'],
+['The ancient city of Chichén Itzá is in which country?', ['Mexico', 'Guatemala', 'Peru', 'Colombia'], 0, 'Chichén Itzá is a Maya archaeological site in Mexico.', 'medium'],
+['The Sydney Opera House is in which country?', ['Australia', 'New Zealand', 'United Kingdom', 'South Africa'], 0, 'The Sydney Opera House is in Sydney, Australia.', 'easy']
+);
+banks.languages.push(
+['Which language is primarily spoken in Angola?', ['Portuguese', 'French', 'Swahili', 'Arabic'], 0, 'Portuguese is the official language of Angola.', 'easy'],
+['Amharic is widely spoken in which country?', ['Ethiopia', 'Eritrea', 'Somalia', 'Sudan'], 0, 'Amharic is a major language of Ethiopia.', 'medium'],
+['Which language is the main official language of Mozambique?', ['Portuguese', 'Spanish', 'English', 'Arabic'], 0, 'Portuguese is the official language of Mozambique.', 'easy'],
+['What is the main language spoken in Japan?', ['Japanese', 'Korean', 'Mandarin', 'Thai'], 0, 'Japanese is the main language spoken in Japan.', 'easy'],
+['Which language is widely used across much of East Africa as a lingua franca?', ['Swahili', 'Dutch', 'Zulu', 'Amharic'], 0, 'Swahili is widely used for communication across East Africa.', 'medium']
+);
+banks.sports.push(
+['How many rings are on the Olympic symbol?', ['Five', 'Four', 'Six', 'Seven'], 0, 'The Olympic symbol has five interlocking rings.', 'easy'],
+['Which sport is played in the FIFA World Cup?', ['Football', 'Rugby', 'Cricket', 'Basketball'], 0, 'The FIFA World Cup is an international football tournament.', 'easy'],
+['In cricket, how many runs is a boundary worth if the ball crosses without bouncing?', ['Six', 'Four', 'Two', 'One'], 0, 'A ball hit over the boundary without bouncing scores six runs.', 'medium'],
+['Which country hosted the 2010 FIFA World Cup?', ['South Africa', 'Brazil', 'Germany', 'Japan'], 0, 'South Africa hosted the 2010 FIFA World Cup.', 'easy'],
+['Which sport uses a pommel horse?', ['Gymnastics', 'Fencing', 'Rowing', 'Cycling'], 0, 'The pommel horse is an apparatus used in artistic gymnastics.', 'medium']
+);
+banks.currencies.push(
+['What is the currency of Nigeria?', ['Naira', 'Cedi', 'Dalasi', 'Rand'], 0, 'Nigeria uses the naira.', 'easy'],
+['What is the currency of Kenya?', ['Kenyan shilling', 'Birr', 'Kwacha', 'Pula'], 0, 'Kenya uses the Kenyan shilling.', 'easy'],
+['What is the currency of the United States?', ['US dollar', 'Euro', 'Pound', 'Peso'], 0, 'The United States uses the US dollar.', 'easy'],
+['What is the currency of China?', ['Yuan', 'Yen', 'Won', 'Rupee'], 0, 'China’s official currency is the renminbi, with the yuan as its basic unit.', 'medium'],
+['What is the currency of Ghana?', ['Cedi', 'Naira', 'Dalasi', 'Dinar'], 0, 'Ghana uses the cedi.', 'easy']
+);
+banks.continents.push(
+['Which continent has the largest land area?', ['Asia', 'Africa', 'North America', 'Europe'], 0, 'Asia is the largest continent by land area.', 'easy'],
+['Which continent has the fewest people?', ['Antarctica', 'Australia', 'South America', 'Europe'], 0, 'Antarctica has no permanent native population.', 'easy'],
+['The Andes Mountains are in which continent?', ['South America', 'Africa', 'Asia', 'Europe'], 0, 'The Andes run along the western side of South America.', 'easy'],
+['Which continent includes the country of Finland?', ['Europe', 'Asia', 'Africa', 'North America'], 0, 'Finland is in northern Europe.', 'easy'],
+['Which continent is the Sahara Desert located in?', ['Africa', 'Asia', 'Australia', 'South America'], 0, 'The Sahara is in northern Africa.', 'easy']
+);
+
 function buildBanks(){
   banks.mixed=Object.values(banks).filter(v=>Array.isArray(v)).flat().map(x=>[x[0],x[1],x[2],x[3],x[4]]);
 }
@@ -252,36 +342,111 @@ const badgeDefs=[
 
 const defaultProfile=()=>({name:'Explorer',email:'',xp:0,answered:0,correct:0,quizzes:0,perfectRounds:0,streak:0,lastDay:'',dailyDone:'',topicStats:{},badges:[]});
 let profile=loadProfile();
+let currentUser=null;
+let authReady=false;
 let state={category:'mixed',questions:[],index:0,score:0,correct:0,answered:false,daily:false};
 
+function localProfileKey(){return currentUser?'worldwise_profile_'+currentUser.id:'worldwise_profile'}
 function loadProfile(){try{return JSON.parse(localStorage.getItem('worldwise_profile'))||defaultProfile()}catch{return defaultProfile()}}
-function saveProfile(){localStorage.setItem('worldwise_profile',JSON.stringify(profile));updateAuthNav()}
-function updateAuthNav(){const b=document.getElementById('authNav');if(!b)return;b.textContent=profile.email?'Log out':'Sign in';b.onclick=profile.email?logout:showAuth}
+function saveProfile(){
+  localStorage.setItem('worldwise_profile',JSON.stringify(profile));
+  if(currentUser)localStorage.setItem(localProfileKey(),JSON.stringify(profile));
+  updateAuthNav();
+  if(currentUser)saveRemoteProfile().catch(err=>console.error('WorldWise profile sync:',err));
+}
+function profileStats(){
+  const {name,email,...stats}=profile;
+  return stats;
+}
+async function saveRemoteProfile(){
+  if(!currentUser)return;
+  const {error}=await supabaseClient.from('profiles').upsert({
+    id:currentUser.id,
+    full_name:profile.name,
+    stats:profileStats(),
+    updated_at:new Date().toISOString()
+  },{onConflict:'id'});
+  if(error)throw error;
+}
+async function loadRemoteProfile(user){
+  currentUser=user;
+  let local={...defaultProfile()};
+  try{local={...local,...JSON.parse(localStorage.getItem('worldwise_profile_'+user.id)||'{}')}}catch{}
+  const {data,error}=await supabaseClient.from('profiles').select('full_name,stats').eq('id',user.id).maybeSingle();
+  if(error)throw error;
+  if(data){
+    profile={...defaultProfile(),...local,...(data.stats||{}),name:data.full_name||user.user_metadata?.full_name||local.name,email:user.email||''};
+  }else{
+    profile={...local,name:user.user_metadata?.full_name||local.name,email:user.email||''};
+    await saveRemoteProfile();
+  }
+  localStorage.setItem('worldwise_profile_'+user.id,JSON.stringify(profile));
+  updateAuthNav();
+  renderLeaderboard();
+}
+function updateAuthNav(){
+  const b=document.getElementById('authNav');if(!b)return;
+  b.textContent=currentUser?'Log out':'Sign in';
+  b.onclick=currentUser?logout:showAuth;
+}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.add('hidden'),2600)}
 function hideAll(){['home','quiz','profile','auth','leaderboard'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
 function showHome(){hideAll();document.getElementById('home').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
 function showSection(id){showHome();setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}),50)}
-function showProfile(){hideAll();document.getElementById('profile').classList.remove('hidden');renderProfile();window.scrollTo({top:0,behavior:'smooth'})}
+function showProfile(){if(!currentUser){toast('Please sign in to view your saved profile.');showAuth();return}hideAll();document.getElementById('profile').classList.remove('hidden');renderProfile();window.scrollTo({top:0,behavior:'smooth'})}
 function showAuth(){hideAll();document.getElementById('auth').classList.remove('hidden');renderAuth('login')}
 function renderCategories(){
  document.getElementById('categoryGrid').innerHTML=categories.map(c=>`<button class="category" onclick="startQuiz('${c.id}')"><div class="icon">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p><small>${banks[c.id].length} questions</small></button>`).join('');
 }
-function renderAuth(mode){
- const el=document.getElementById('authContent');
- if(mode==='login'){
-  el.innerHTML=`<h2>Welcome back 🌎</h2><p>Sign in to your WorldWise profile on this device.</p>
-  <div class="notice">V2 currently saves profiles in this browser. Secure cross-device accounts can be connected to a backend in the next step.</div>
-  <form onsubmit="login(event)"><input id="loginEmail" type="email" placeholder="Email address" required><input id="loginName" placeholder="Display name" required><input id="loginPass" type="password" placeholder="Password" required><button class="primary">Sign in</button></form>
-  <p class="hint">New here? <button class="switch" onclick="renderAuth('signup')">Create a profile</button></p>`;
- }else{
-  el.innerHTML=`<h2>Create your profile ✨</h2><p>Start earning XP and building your global knowledge profile.</p>
-  <form onsubmit="signup(event)"><input id="signupName" placeholder="Display name" maxlength="24" required><input id="signupEmail" type="email" placeholder="Email address" required><input id="signupPass" type="password" placeholder="Password" minlength="6" required><button class="primary">Create profile</button></form>
-  <p class="hint">Already have one? <button class="switch" onclick="renderAuth('login')">Sign in</button></p>`;
- }
+function renderAuth(mode,message=''){
+  const el=document.getElementById('authContent');
+  const alert=message?`<div class="notice" role="status">${escapeHtml(message)}</div>`:'';
+  if(mode==='login'){
+    el.innerHTML=`<h2>Welcome back 🌎</h2><p>Sign in to access your WorldWise profile and saved progress.</p>
+    ${alert}
+    <form onsubmit="login(event)"><input id="loginEmail" type="email" placeholder="Email address" autocomplete="email" required><input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" required><button class="primary" id="loginSubmit">Sign in</button></form>
+    <p class="hint">New here? <button class="switch" onclick="renderAuth('signup')">Create an account</button></p>`;
+  }else{
+    el.innerHTML=`<h2>Create your profile ✨</h2><p>Create a secure account to save your XP, levels and quiz progress.</p>
+    ${alert}
+    <form onsubmit="signup(event)"><input id="signupName" placeholder="Display name" maxlength="24" autocomplete="name" required><input id="signupEmail" type="email" placeholder="Email address" autocomplete="email" required><input id="signupPass" type="password" placeholder="Password (at least 6 characters)" minlength="6" autocomplete="new-password" required><button class="primary" id="signupSubmit">Create account</button></form>
+    <p class="hint">Already have an account? <button class="switch" onclick="renderAuth('login')">Sign in</button></p>`;
+  }
 }
-function signup(e){e.preventDefault();profile=defaultProfile();profile.name=document.getElementById('signupName').value.trim();profile.email=document.getElementById('signupEmail').value.trim().toLowerCase();saveProfile();toast('Profile created on this device.');showProfile()}
-function login(e){e.preventDefault();profile=loadProfile();profile.name=document.getElementById('loginName').value.trim()||profile.name;profile.email=document.getElementById('loginEmail').value.trim().toLowerCase();saveProfile();toast('Welcome back, '+profile.name+'!');showProfile()}
-function logout(){profile=defaultProfile();saveProfile();toast('Signed out. Your saved local profile remains available if you sign in again on this device.');showHome()}
+function showAuth(){hideAll();document.getElementById('auth').classList.remove('hidden');renderAuth('login')}
+async function signup(e){
+  e.preventDefault();
+  const name=document.getElementById('signupName').value.trim();
+  const email=document.getElementById('signupEmail').value.trim().toLowerCase();
+  const password=document.getElementById('signupPass').value;
+  const btn=document.getElementById('signupSubmit');btn.disabled=true;btn.textContent='Creating account...';
+  const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name}}});
+  if(error){renderAuth('signup',error.message);return}
+  if(data.session&&data.user){
+    currentUser=data.user;
+    profile={...defaultProfile(),name,email};
+    await saveRemoteProfile();
+    saveProfile();toast('Your WorldWise account is ready!');showProfile();
+  }else{
+    renderAuth('login','Account created. Check your email for a confirmation link, then sign in.');
+  }
+}
+async function login(e){
+  e.preventDefault();
+  const email=document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password=document.getElementById('loginPass').value;
+  const btn=document.getElementById('loginSubmit');btn.disabled=true;btn.textContent='Signing in...';
+  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+  if(error){renderAuth('login',error.message);return}
+  currentUser=data.user;
+  try{await loadRemoteProfile(data.user);toast('Welcome back, '+profile.name+'!');showProfile()}
+  catch(err){renderAuth('login','Signed in, but your profile could not be loaded: '+err.message)}
+}
+async function logout(){
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){toast('Could not sign out: '+error.message);return}
+  currentUser=null;profile=defaultProfile();updateAuthNav();renderLeaderboard();toast('You have signed out.');showHome();
+}
 
 function startQuiz(category,daily=false){
  const source=(banks[category]||banks.mixed).slice();
@@ -356,7 +521,7 @@ function renderProfile(){
  </div>
  <div class="section" style="padding-bottom:20px"><div class="section-head"><div><h2 style="font-size:25px">Topic progress</h2><p>How many rounds you have completed in each topic.</p></div></div>
  <div class="categories">${categories.map(c=>`<div class="category"><div class="icon">${c.icon}</div><h3>${c.name}</h3><p>${profile.topicStats[c.id]||0} rounds completed</p></div>`).join('')}</div></div>
- <div class="panel"><h3 style="margin-top:0">Account</h3><p style="color:var(--muted)">This V2 build stores your profile locally in your browser. For secure real accounts, password authentication, and cross-device progress, connect a backend such as Supabase or Firebase.</p><button class="danger" onclick="logout()">Sign out</button></div>`;
+ <div class="panel"><h3 style="margin-top:0">Account</h3><p style="color:var(--muted)">Your account uses Supabase authentication. Your profile and quiz statistics are synced to your account so you can access them when you sign in on another device.</p><button class="danger" onclick="logout()">Sign out</button></div>`;
 }
 function renderLeaderboard(){
  const saved=JSON.parse(localStorage.getItem('worldwise_demo_players')||'[]');
@@ -365,6 +530,27 @@ function renderLeaderboard(){
 }
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 renderCategories();updateAuthNav();renderLeaderboard();
+async function restoreWorldWiseSession(){
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error){console.error('Could not restore session:',error);return}
+  if(data.session?.user){
+    try{await loadRemoteProfile(data.session.user);if(!document.getElementById('profile').classList.contains('hidden'))renderProfile()}
+    catch(err){console.error('Could not load WorldWise profile:',err);toast('Your account is signed in, but profile sync failed.')}
+  }
+  authReady=true;
+}
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(event==='SIGNED_OUT'){currentUser=null;profile=defaultProfile();updateAuthNav();renderLeaderboard();return}
+  if(session?.user){
+    Promise.resolve().then(async()=>{
+      if(currentUser?.id!==session.user.id){
+        try{await loadRemoteProfile(session.user);if(!document.getElementById('profile').classList.contains('hidden'))renderProfile()}
+        catch(err){console.error('WorldWise profile sync:',err)}
+      }
+    });
+  }
+});
+restoreWorldWiseSession();
 </script>
 </body>
 </html>
