@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WorldWise V2 — Know More. Go Further.</title>
-<meta name="description" content="WorldWise V2 — a global knowledge game covering geography, culture, history, flags, food, wildlife and more.">
+<title>WorldWise V4 — Know More. Go Further.</title>
+<meta name="description" content="WorldWise V4 — a global knowledge game covering 156 learning topics across geography, culture, history, science, sports, food, wildlife and more.">
 <style>
 :root{--bg:#07111f;--panel:#0d1b2d;--panel2:#10243b;--text:#f5f8ff;--muted:#8ea1b8;--line:rgba(255,255,255,.09);--accent:#54d6c8;--accent2:#7c6cff;--gold:#f5c76a;--danger:#ff6b7a;--shadow:0 24px 70px rgba(0,0,0,.3);--radius:24px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 10%,rgba(84,214,200,.09),transparent 28%),radial-gradient(circle at 15% 30%,rgba(124,108,255,.12),transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -17,12 +17,14 @@ h1{font-size:clamp(48px,7vw,80px);line-height:.94;letter-spacing:-.07em;margin:1
 .globe-card{position:relative;height:400px;border:1px solid var(--line);border-radius:32px;background:linear-gradient(145deg,rgba(18,40,64,.8),rgba(8,19,33,.9));overflow:hidden;box-shadow:var(--shadow)}.globe{position:absolute;width:300px;height:300px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#6be4d7 0 4%,#277c89 17%,#11334c 52%,#091625 75%);box-shadow:inset -25px -25px 70px rgba(0,0,0,.45),0 0 90px rgba(84,214,200,.13)}.globe:before,.globe:after{content:"";position:absolute;inset:18px;border:1px solid rgba(160,255,245,.25);border-radius:50%}.globe:after{inset:55px;border-left-color:transparent;border-right-color:transparent;transform:rotate(32deg)}.lat{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(160,255,245,.2)}.pin{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold)}.p1{left:33%;top:38%}.p2{left:61%;top:48%}.p3{left:48%;top:64%}.p4{left:69%;top:29%}.float{position:absolute;background:rgba(8,19,33,.88);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:16px;padding:12px 14px;font-size:12px;color:var(--muted);box-shadow:var(--shadow)}.float strong{display:block;color:var(--text);font-size:15px}.f1{left:18px;top:22px}.f2{right:18px;bottom:22px}.f3{right:22px;top:78px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;padding-bottom:60px}.stat{padding:20px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:18px}.stat b{font-size:26px}.stat span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
 .section{padding:30px 0 75px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.section h2{font-size:34px;letter-spacing:-.04em;margin:0}.section-head p{color:var(--muted);margin:6px 0 0}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category{padding:20px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border-radius:20px;transition:.2s}.category .icon{font-size:28px;margin-bottom:18px}.category h3{margin:0 0 6px}.category p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.category small{display:block;color:var(--accent);margin-top:12px;font-weight:700}
+.category-launch{margin-top:14px;padding:10px 12px;font-size:12px;width:100%}.topic-details{margin-top:13px;border-top:1px solid var(--line);padding-top:10px}.topic-details summary{cursor:pointer;color:var(--accent);font-size:12px;font-weight:800;list-style:none}.topic-details summary::-webkit-details-marker{display:none}.topic-details summary:after{content:' +';font-size:15px}.topic-details[open] summary:after{content:' −'}.topic-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.topic-tag{font-size:11px;line-height:1.35;padding:6px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:rgba(255,255,255,.025)}.category{min-width:0}.category-launch:hover{filter:brightness(1.08)}
 .panel{border:1px solid var(--line);background:rgba(13,27,45,.82);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.toolbar input,.toolbar select,.auth input{width:100%;background:rgba(255,255,255,.045);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:12px;outline:none}.toolbar input{max-width:320px}.toolbar select{max-width:220px}.toolbar input:focus,.toolbar select:focus,.auth input:focus{border-color:rgba(84,214,200,.5)}
-.quiz-wrap{padding:45px 0 90px;min-height:650px}.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.back{color:var(--muted);background:none;border:0}.progress{height:7px;background:rgba(255,255,255,.07);border-radius:20px;overflow:hidden;margin-bottom:28px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:.35s}.quiz-card{max-width:840px;margin:auto;padding:34px;border:1px solid var(--line);border-radius:28px;background:rgba(13,27,45,.82);box-shadow:var(--shadow)}.qmeta{color:var(--accent);font-size:12px;font-weight:800}.quiz-card h2{font-size:31px;line-height:1.2;margin:13px 0 25px;letter-spacing:-.03em}.options{display:grid;gap:11px}.option{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:16px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025);color:var(--text);transition:.18s}.option:hover:not(:disabled){border-color:rgba(84,214,200,.45);background:rgba(84,214,200,.06)}.letter{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.07);color:var(--muted);font-weight:800;flex:0 0 auto}.option.correct{border-color:rgba(84,214,200,.7);background:rgba(84,214,200,.1)}.option.correct .letter{background:var(--accent);color:#06131d}.option.wrong{border-color:rgba(255,107,122,.6);background:rgba(255,107,122,.08)}.option.wrong .letter{background:var(--danger);color:white}.feedback{margin-top:17px;padding:14px;border-radius:14px;background:rgba(255,255,255,.04);color:var(--muted);line-height:1.55}.feedback b{color:var(--text)}.quiz-footer{display:flex;justify-content:space-between;align-items:center;margin-top:24px;color:var(--muted);font-size:13px}.difficulty{display:inline-block;padding:4px 8px;border-radius:999px;background:rgba(124,108,255,.14);color:#bdb5ff;margin-left:6px}
-.result{text-align:center;max-width:760px;margin:auto}.score-ring{width:170px;height:170px;border-radius:50%;margin:10px auto 25px;display:grid;place-items:center;position:relative}.score-ring:after{content:"";position:absolute;inset:12px;background:var(--panel);border-radius:50%}.score-number{position:relative;z-index:1;font-size:42px;font-weight:900}.result h2{font-size:40px;margin:0 0 8px}.result p{color:var(--muted);line-height:1.6}.result-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0}.result-stats div{padding:16px;border:1px solid var(--line);border-radius:15px}.result-stats b{display:block;font-size:22px}.result-stats span{font-size:11px;color:var(--muted)}
+.quiz-wrap{padding:45px 0 90px;min-height:650px}.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.back{color:var(--muted);background:none;border:0}.progress{height:7px;background:rgba(255,255,255,.07);border-radius:20px;overflow:hidden;margin-bottom:28px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:.35s}.quiz-card{max-width:840px;margin:auto;padding:34px;border:1px solid var(--line);border-radius:28px;background:rgba(13,27,45,.82);box-shadow:var(--shadow)}.qmeta{color:var(--accent);font-size:12px;font-weight:800}.quiz-card h2{font-size:31px;line-height:1.2;margin:13px 0 25px;letter-spacing:-.03em}.options{display:grid;gap:11px}.option{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:16px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025);color:var(--text);transition:.18s}.option:hover:not(:disabled){border-color:rgba(84,214,200,.45);background:rgba(84,214,200,.06)}.letter{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.07);color:var(--muted);font-weight:800;flex:0 0 auto}.option.correct{border-color:rgba(84,214,200,.7);background:rgba(84,214,200,.1)}.option.correct .letter{background:var(--accent);color:#06131d}.option.wrong{border-color:rgba(255,107,122,.6);background:rgba(255,107,122,.08)}.option.wrong .letter{background:var(--danger);color:white}.feedback{margin-top:17px;padding:14px;border-radius:14px;background:rgba(255,255,255,.04);color:var(--muted);line-height:1.55}.feedback b{color:var(--text)}.quiz-footer{display:flex;justify-content:space-between;align-items:center;margin-top:24px;color:var(--muted);font-size:13px}.difficulty-picker{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.difficulty-picker select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#12243a;color:var(--text)}
+.difficulty{display:inline-block;padding:4px 8px;border-radius:999px;background:rgba(124,108,255,.14);color:#bdb5ff;margin-left:6px}
+.difficulty.expert{background:rgba(245,199,106,.16);color:#f5c76a}.result{text-align:center;max-width:760px;margin:auto}.score-ring{width:170px;height:170px;border-radius:50%;margin:10px auto 25px;display:grid;place-items:center;position:relative}.score-ring:after{content:"";position:absolute;inset:12px;background:var(--panel);border-radius:50%}.score-number{position:relative;z-index:1;font-size:42px;font-weight:900}.result h2{font-size:40px;margin:0 0 8px}.result p{color:var(--muted);line-height:1.6}.result-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0}.result-stats div{padding:16px;border:1px solid var(--line);border-radius:15px}.result-stats b{display:block;font-size:22px}.result-stats span{font-size:11px;color:var(--muted)}
 .profile-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}.profile-card{display:flex;gap:18px;align-items:center}.avatar{width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:grid;place-items:center;font-size:36px}.profile-card h2{margin:0}.profile-card p{margin:5px 0;color:var(--muted)}.levelbar{height:9px;background:rgba(255,255,255,.07);border-radius:20px;overflow:hidden;margin-top:10px}.levelbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0}.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mini{padding:17px;border:1px solid var(--line);border-radius:16px}.mini b{font-size:24px}.mini span{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.badge{padding:15px;border:1px solid var(--line);border-radius:16px;text-align:center}.badge.locked{opacity:.35}.badge div{font-size:28px}.badge b{display:block;margin-top:6px;font-size:13px}.badge span{font-size:10px;color:var(--muted)}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-height:560px;overflow:auto;padding:3px}.badge{padding:15px;border:1px solid var(--line);border-radius:16px;text-align:center}.badge.locked{opacity:.35}.badge div{font-size:28px}.badge b{display:block;margin-top:6px;font-size:13px}.badge span{font-size:10px;color:var(--muted)}
 .auth{max-width:440px;margin:60px auto}.auth h2{font-size:32px;margin:0 0 6px}.auth p{color:var(--muted);line-height:1.5}.auth form{display:grid;gap:11px;margin-top:20px}.auth .hint{font-size:12px;color:var(--muted)}.switch{background:none;border:0;color:var(--accent);padding:0}.notice{padding:12px 14px;border-radius:12px;background:rgba(84,214,200,.08);border:1px solid rgba(84,214,200,.2);color:#b8fff7;font-size:13px}
 .leaderboard{width:100%;border-collapse:collapse}.leaderboard th,.leaderboard td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}.leaderboard th{color:var(--muted);font-size:11px;text-transform:uppercase}.rank{font-weight:900;color:var(--gold)}
 .daily{display:grid;grid-template-columns:1.4fr .6fr;gap:16px}.daily .big{font-size:25px;font-weight:800}.daily p{color:var(--muted);line-height:1.55}
@@ -30,17 +32,21 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .toast{position:fixed;right:18px;bottom:18px;z-index:99;padding:13px 16px;border-radius:14px;background:#12243a;border:1px solid var(--line);box-shadow:var(--shadow);max-width:340px}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.profile-grid,.daily{grid-template-columns:1fr}.navlinks button:nth-child(-n+2){display:none}}
 @media(max-width:600px){.container{width:min(100% - 22px,1180px)}.categories,.stats,.result-stats,.badges,.mini-stats{grid-template-columns:1fr}.hero{padding-top:35px}.globe-card{height:330px}.globe{width:240px;height:240px}.quiz-card{padding:22px}.quiz-card h2{font-size:25px}.navlinks button{padding:8px 10px}.section h2{font-size:28px}footer{flex-direction:column;gap:8px}}
+
+/* WorldWise arcade upgrades */
+.theme-palette{display:flex;gap:8px;flex-wrap:wrap}.theme-dot{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.65);cursor:pointer}.upgrade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.upgrade-card{padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025)}.upgrade-card h3{margin:0 0 8px}.upgrade-card p,.muted{color:var(--muted);font-size:13px;line-height:1.5}.upgrade-card input,.upgrade-card select,.upgrade-card textarea{width:100%;margin:7px 0;padding:11px;border-radius:11px;border:1px solid var(--line);background:#12243a;color:var(--text)}.timer-pill{font-weight:900;color:var(--gold);border:1px solid rgba(245,199,106,.3);border-radius:999px;padding:7px 12px}.token-pill{color:#ffe08a;font-weight:900}.friend-list,.chat-log{display:grid;gap:8px;margin:12px 0}.friend-row,.chat-message{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}.chat-log{max-height:190px;overflow:auto}.chat-message small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.avatar-choice{font-size:25px;padding:7px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04)}.avatar-choice.selected{border-color:var(--accent);background:rgba(84,214,200,.12)}
+@media(max-width:600px){.upgrade-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="app">
 <header class="container">
 <nav>
-<a class="brand" href="#" onclick="showHome()"><span class="logo">W</span>WorldWise <span style="font-size:11px;color:var(--accent);letter-spacing:.08em">V2</span></a>
+<a class="brand" href="#" onclick="showHome()"><span class="logo">W</span>WorldWise <span style="font-size:11px;color:var(--accent);letter-spacing:.08em">V4</span></a>
 <div class="navlinks">
 <button onclick="showSection('categories')">Explore</button>
 <button onclick="showProfile()">Profile</button>
-<button id="authNav" class="navbtn" onclick="showAuth()">Sign in</button>
+<button onclick="showSocial()">Friends</button><button onclick="showLeaderboard()">Leaderboard</button><button id="musicBtn" onclick="toggleMusic()">♫ Music: Off</button><button id="authNav" class="navbtn" onclick="showAuth()">Sign in</button>
 </div>
 </nav>
 </header>
@@ -50,29 +56,31 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <div>
 <div class="eyebrow"><span class="dot"></span> The world's knowledge, one question at a time</div>
 <h1>How well do you <span class="gradient">know the world?</span></h1>
-<p>WorldWise V2 turns global knowledge into a game. Explore geography, capitals, flags, culture, history, food, wildlife, landmarks, languages, sports, currencies and more.</p>
+<p>WorldWise V4 turns global knowledge into a game, with Easy, Medium, Hard and Expert challenges. Explore geography, capitals, flags, culture, history, food, wildlife, landmarks, languages, sports, currencies and more.</p>
 <div class="actions">
 <button class="primary" onclick="startQuiz('mixed')">Start a challenge →</button>
 <button class="secondary" onclick="showSection('categories')">Explore topics</button>
+<label class="difficulty-picker" for="timerSelect">Timer <select id="timerSelect" aria-label="Choose answer timer"><option value="15">15 sec</option><option value="20" selected>20 sec</option><option value="30">30 sec</option><option value="0">No timer</option></select></label>
+<label class="difficulty-picker" for="difficultySelect">Difficulty <select id="difficultySelect" aria-label="Choose quiz difficulty"><option value="all">All levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option><option value="expert">Expert</option></select></label>
 </div>
 </div>
 <div class="globe-card">
 <div class="globe"><span class="lat"></span><i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i><i class="pin p4"></i></div>
-<div class="float f1"><strong>12</strong> knowledge topics</div>
-<div class="float f2"><strong>130+</strong> starter questions</div>
+<div class="float f1"><strong>156+</strong> learning topics</div>
+<div class="float f2"><strong>430+</strong> questions</div>
 <div class="float f3"><strong>XP + badges</strong> keep learning</div>
 </div>
 </section>
 
 <section class="container stats">
-<div class="stat"><b>12</b><span>Knowledge categories</span></div>
-<div class="stat"><b>130+</b><span>Questions included</span></div>
-<div class="stat"><b>10</b><span>Achievements</span></div>
+<div class="stat"><b>156+</b><span>Learning topics</span></div>
+<div class="stat"><b>430+</b><span>Questions included</span></div>
+<div class="stat"><b>228+</b><span>Achievements</span></div>
 <div class="stat"><b>∞</b><span>Replayable quizzes</span></div>
 </section>
 
 <section id="categories" class="container section">
-<div class="section-head"><div><h2>Choose your challenge</h2><p>Pick a topic or let WorldWise surprise you.</p></div></div>
+<div class="section-head"><div><h2>Explore the WorldWise topic library</h2><p>156 subtopics across 12 quiz categories. Open a category to browse its topics, or start its quiz.</p></div></div>
 <div id="categoryGrid" class="categories"></div>
 </section>
 
@@ -108,11 +116,12 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <div class="section-head"><div><h2>Leaderboard</h2><p>Your WorldWise progress on this device.</p></div></div><div class="panel" id="leaderboardContent"></div>
 </section></main>
 
+<main id="social" class="hidden"><section class="container section"><div class="section-head"><div><h2>Friends & messages</h2><p>Local preview for this device. Online messaging needs secure database setup.</p></div><button class="secondary" onclick="showHome()">← Home</button></div><div class="upgrade-grid"><div class="upgrade-card"><h3>👥 Friends list</h3><p>Add a display name to your local friends list. This does not send a request to another player yet.</p><input id="friendInput" maxlength="20" placeholder="Friend's WorldWise username"><button class="primary" onclick="addFriend()">Add friend</button><div id="friendList" class="friend-list"></div></div><div class="upgrade-card"><h3>💬 Chat preview</h3><p>Messages are stored only in this browser in this preview. Do not share personal contact details.</p><div id="chatLog" class="chat-log"></div><input id="chatInput" maxlength="180" placeholder="Write a friendly message"><button class="primary" onclick="sendLocalMessage()">Send locally</button><p><button class="danger" onclick="clearLocalChat()">Clear this device's chat</button></p></div></div></section></main>
 <main id="auth" class="hidden"><section class="container">
 <div class="auth panel" id="authContent"></div>
 </section></main>
 
-<footer class="container"><span>© 2026 WorldWise V2</span><span>Know more. Go further. 🌎</span></footer>
+<footer class="container"><span>© 2026 WorldWise Arcade</span><span>Know more. Go further. 🌎</span></footer>
 </div>
 
 <div id="toast" class="toast hidden"></div>
@@ -136,6 +145,191 @@ const categories=[
 {id:'currencies',icon:'💰',name:'Currencies',desc:'Money used around the world.'},
 {id:'continents',icon:'🌍',name:'Continents',desc:'World regions and continental knowledge.'}
 ];
+
+// WorldWise topic directory: 156 subtopics organized under the 12 quiz categories.
+const topicLibrary={
+  "geography": [
+    "Continents and regions",
+    "Oceans and seas",
+    "Mountains and ranges",
+    "Rivers and waterfalls",
+    "Lakes and inland waters",
+    "Deserts and drylands",
+    "Islands and archipelagos",
+    "Climate zones",
+    "Countries and borders",
+    "Natural resources",
+    "Earthquakes and volcanoes",
+    "Maps and coordinates",
+    "Polar regions"
+  ],
+  "capitals": [
+    "African capitals",
+    "European capitals",
+    "Asian capitals",
+    "North American capitals",
+    "South American capitals",
+    "Oceania capitals",
+    "Capital city history",
+    "Former capitals",
+    "Capital city landmarks",
+    "Capital regions",
+    "Capital name origins",
+    "Largest capital cities",
+    "Smallest capital cities"
+  ],
+  "flags": [
+    "African flags",
+    "European flags",
+    "Asian flags",
+    "North American flags",
+    "South American flags",
+    "Oceania flags",
+    "Flag colours and symbols",
+    "Flag shapes and designs",
+    "Historical flags",
+    "Regional and state flags",
+    "Flag adoption dates",
+    "Flags of island nations",
+    "Flag identification challenge"
+  ],
+  "culture": [
+    "Traditional clothing",
+    "Festivals around the world",
+    "Wedding traditions",
+    "Music traditions",
+    "Dance traditions",
+    "Family customs",
+    "Greetings and etiquette",
+    "Cultural heritage sites",
+    "Indigenous cultures",
+    "Art and crafts",
+    "Folklore and legends",
+    "World languages in culture",
+    "Cultural celebrations"
+  ],
+  "history": [
+    "Ancient Egypt",
+    "Ancient Greece",
+    "Roman civilization",
+    "African kingdoms and empires",
+    "Asian dynasties",
+    "Medieval history",
+    "Age of exploration",
+    "Industrial Revolution",
+    "World War I",
+    "World War II",
+    "Independence movements",
+    "Archaeology discoveries",
+    "Modern world history"
+  ],
+  "food": [
+    "African cuisines",
+    "Asian cuisines",
+    "European cuisines",
+    "Middle Eastern cuisines",
+    "North American cuisines",
+    "South American cuisines",
+    "Oceania cuisines",
+    "Street food",
+    "Traditional desserts",
+    "Spices and herbs",
+    "Bread and grains",
+    "Famous dishes",
+    "Food origins and history"
+  ],
+  "wildlife": [
+    "African mammals",
+    "Big cats",
+    "Birds of the world",
+    "Marine animals",
+    "Reptiles and amphibians",
+    "Insects and pollinators",
+    "Endangered species",
+    "Rainforest ecosystems",
+    "Savannas and grasslands",
+    "Coral reefs",
+    "National parks",
+    "Animal adaptations",
+    "Conservation and biodiversity"
+  ],
+  "landmarks": [
+    "Ancient wonders",
+    "Modern architecture",
+    "Famous bridges",
+    "Historic castles",
+    "Palaces and royal sites",
+    "Temples and sacred sites",
+    "Museums around the world",
+    "UNESCO World Heritage sites",
+    "Famous towers",
+    "Archaeological sites",
+    "Natural landmarks",
+    "Famous city squares",
+    "World heritage in Africa"
+  ],
+  "languages": [
+    "Language families",
+    "African languages",
+    "European languages",
+    "Asian languages",
+    "Indigenous languages",
+    "Writing systems",
+    "Alphabets and scripts",
+    "Sign languages",
+    "Endangered languages",
+    "Language origins",
+    "Words borrowed between languages",
+    "World greetings",
+    "Language facts and records"
+  ],
+  "sports": [
+    "Football history",
+    "International football tournaments",
+    "Olympic sports",
+    "Athletics and track events",
+    "Basketball",
+    "Tennis",
+    "Cricket",
+    "Rugby",
+    "Motorsport",
+    "Swimming and water sports",
+    "Combat sports history",
+    "African sporting heroes",
+    "Famous sporting venues"
+  ],
+  "currencies": [
+    "African currencies",
+    "European currencies",
+    "Asian currencies",
+    "North American currencies",
+    "South American currencies",
+    "Oceania currencies",
+    "Currency symbols",
+    "Banknotes and coins",
+    "Currency history",
+    "Exchange-rate basics",
+    "Central banks",
+    "Digital payments",
+    "Money around the world"
+  ],
+  "continents": [
+    "Africa",
+    "Europe",
+    "Asia",
+    "North America",
+    "South America",
+    "Australia and Oceania",
+    "Antarctica",
+    "Continental boundaries",
+    "Regions of Africa",
+    "Regions of Asia",
+    "European regions",
+    "The Americas",
+    "Continental climates"
+  ]
+};
+const topicCount=Object.values(topicLibrary).reduce((total,list)=>total+list.length,0);
 
 const banks={
 geography:[
@@ -324,6 +518,3893 @@ banks.continents.push(
 ['Which continent is the Sahara Desert located in?', ['Africa', 'Asia', 'Australia', 'South America'], 0, 'The Sahara is in northern Africa.', 'easy']
 );
 
+
+// WorldWise V4: 100 additional questions across ten topics.
+const v3QuestionBank = {
+  "geography": [
+    [
+      "Which strait separates Spain from Morocco?",
+      [
+        "Strait of Gibraltar",
+        "Bering Strait",
+        "Dover Strait",
+        "Malacca Strait"
+      ],
+      0,
+      "The Strait of Gibraltar connects the Atlantic Ocean and Mediterranean Sea.",
+      "medium"
+    ],
+    [
+      "Which country has the longest coastline?",
+      [
+        "Canada",
+        "Russia",
+        "Australia",
+        "Indonesia"
+      ],
+      0,
+      "Canada has the world's longest coastline.",
+      "medium"
+    ],
+    [
+      "Lake Baikal is located in which country?",
+      [
+        "Russia",
+        "Mongolia",
+        "China",
+        "Kazakhstan"
+      ],
+      0,
+      "Lake Baikal is in Siberia, Russia.",
+      "medium"
+    ],
+    [
+      "Which is the world's largest hot desert?",
+      [
+        "Sahara",
+        "Gobi",
+        "Kalahari",
+        "Arabian"
+      ],
+      0,
+      "The Sahara is the largest hot desert.",
+      "easy"
+    ],
+    [
+      "Which river runs through the city of London?",
+      [
+        "Thames",
+        "Seine",
+        "Rhine",
+        "Tiber"
+      ],
+      0,
+      "The River Thames flows through London.",
+      "easy"
+    ],
+    [
+      "Which country contains the region of Transylvania?",
+      [
+        "Romania",
+        "Hungary",
+        "Bulgaria",
+        "Serbia"
+      ],
+      0,
+      "Transylvania is a historic region in central Romania.",
+      "medium"
+    ],
+    [
+      "The Danube River empties into which sea?",
+      [
+        "Black Sea",
+        "Baltic Sea",
+        "Red Sea",
+        "North Sea"
+      ],
+      0,
+      "The Danube reaches the Black Sea through its delta.",
+      "hard"
+    ],
+    [
+      "Which African country has the greatest land area?",
+      [
+        "Algeria",
+        "Sudan",
+        "Democratic Republic of the Congo",
+        "Libya"
+      ],
+      0,
+      "Algeria is Africa's largest country by area.",
+      "medium"
+    ],
+    [
+      "Which mountain is the highest in Africa?",
+      [
+        "Mount Kilimanjaro",
+        "Mount Kenya",
+        "Mount Stanley",
+        "Mount Meru"
+      ],
+      0,
+      "Mount Kilimanjaro in Tanzania is Africa's highest mountain.",
+      "easy"
+    ],
+    [
+      "Which country is home to the fjords of Geirangerfjord?",
+      [
+        "Norway",
+        "Sweden",
+        "Iceland",
+        "Finland"
+      ],
+      0,
+      "Geirangerfjord is in western Norway.",
+      "hard"
+    ]
+  ],
+  "capitals": [
+    [
+      "What is the capital of Slovenia?",
+      [
+        "Ljubljana",
+        "Zagreb",
+        "Sarajevo",
+        "Bratislava"
+      ],
+      0,
+      "Ljubljana is Slovenia's capital.",
+      "medium"
+    ],
+    [
+      "What is the capital of Senegal?",
+      [
+        "Dakar",
+        "Bamako",
+        "Conakry",
+        "Banjul"
+      ],
+      0,
+      "Dakar is Senegal's capital.",
+      "easy"
+    ],
+    [
+      "What is the capital of Kazakhstan?",
+      [
+        "Astana",
+        "Almaty",
+        "Tashkent",
+        "Bishkek"
+      ],
+      0,
+      "Astana is Kazakhstan's capital.",
+      "medium"
+    ],
+    [
+      "What is the capital of Peru?",
+      [
+        "Lima",
+        "Cusco",
+        "Quito",
+        "La Paz"
+      ],
+      0,
+      "Lima is Peru's capital.",
+      "easy"
+    ],
+    [
+      "What is the capital of Iceland?",
+      [
+        "Reykjavík",
+        "Oslo",
+        "Helsinki",
+        "Tórshavn"
+      ],
+      0,
+      "Reykjavík is Iceland's capital.",
+      "easy"
+    ],
+    [
+      "What is the capital of Madagascar?",
+      [
+        "Antananarivo",
+        "Maputo",
+        "Moroni",
+        "Nairobi"
+      ],
+      0,
+      "Antananarivo is Madagascar's capital.",
+      "hard"
+    ],
+    [
+      "What is the capital of Uruguay?",
+      [
+        "Montevideo",
+        "Asunción",
+        "Santiago",
+        "Buenos Aires"
+      ],
+      0,
+      "Montevideo is Uruguay's capital.",
+      "medium"
+    ],
+    [
+      "What is the capital of Laos?",
+      [
+        "Vientiane",
+        "Phnom Penh",
+        "Hanoi",
+        "Yangon"
+      ],
+      0,
+      "Vientiane is Laos's capital.",
+      "medium"
+    ],
+    [
+      "What is the capital of Estonia?",
+      [
+        "Tallinn",
+        "Riga",
+        "Vilnius",
+        "Warsaw"
+      ],
+      0,
+      "Tallinn is Estonia's capital.",
+      "medium"
+    ],
+    [
+      "What is the capital of Oman?",
+      [
+        "Muscat",
+        "Doha",
+        "Riyadh",
+        "Manama"
+      ],
+      0,
+      "Muscat is Oman's capital.",
+      "hard"
+    ]
+  ],
+  "flags": [
+    [
+      "Which country has a white cross on a red background?",
+      [
+        "Switzerland",
+        "Austria",
+        "Poland",
+        "Latvia"
+      ],
+      0,
+      "Switzerland's national flag is a white cross on red.",
+      "easy"
+    ],
+    [
+      "Which country's flag features a green cedar tree?",
+      [
+        "Lebanon",
+        "Cyprus",
+        "Algeria",
+        "Jordan"
+      ],
+      0,
+      "Lebanon's flag has a green cedar in its centre.",
+      "easy"
+    ],
+    [
+      "Which country has a flag with a black, red and gold horizontal design?",
+      [
+        "Germany",
+        "Belgium",
+        "Netherlands",
+        "Armenia"
+      ],
+      0,
+      "Germany's flag has black, red and gold horizontal bands.",
+      "easy"
+    ],
+    [
+      "A sun with a face appears on the flag of which country?",
+      [
+        "Argentina",
+        "Chile",
+        "Peru",
+        "Ecuador"
+      ],
+      0,
+      "Argentina's flag features the Sun of May.",
+      "medium"
+    ],
+    [
+      "Which country has a red maple leaf on its flag?",
+      [
+        "Canada",
+        "Denmark",
+        "Austria",
+        "Japan"
+      ],
+      0,
+      "Canada's flag features a red maple leaf.",
+      "easy"
+    ],
+    [
+      "Which country has a flag depicting a yellow sun with 40 rays?",
+      [
+        "Kyrgyzstan",
+        "Uzbekistan",
+        "Tajikistan",
+        "Turkmenistan"
+      ],
+      0,
+      "Kyrgyzstan's flag features a sun with 40 rays.",
+      "hard"
+    ],
+    [
+      "Which country's flag includes a prominent five-pointed red star and crescent?",
+      [
+        "Algeria",
+        "Pakistan",
+        "Tunisia",
+        "Turkey"
+      ],
+      0,
+      "Algeria's flag includes a red crescent and star.",
+      "medium"
+    ],
+    [
+      "Which country has a flag with a large yellow star on a red field?",
+      [
+        "Vietnam",
+        "China",
+        "Turkey",
+        "Morocco"
+      ],
+      0,
+      "Vietnam's flag has one large yellow star on red.",
+      "easy"
+    ],
+    [
+      "Which country has a blue and yellow flag with a trident symbol?",
+      [
+        "Barbados",
+        "Bahamas",
+        "Jamaica",
+        "Grenada"
+      ],
+      0,
+      "Barbados's flag features a black trident head.",
+      "hard"
+    ],
+    [
+      "Which country has a flag with a white diagonal cross on blue?",
+      [
+        "Scotland",
+        "Finland",
+        "Greece",
+        "Norway"
+      ],
+      0,
+      "Scotland's Saltire is a white diagonal cross on blue.",
+      "medium"
+    ]
+  ],
+  "culture": [
+    [
+      "The traditional dance flamenco is associated with which country?",
+      [
+        "Spain",
+        "Italy",
+        "Greece",
+        "Portugal"
+      ],
+      0,
+      "Flamenco developed in Andalusia, Spain.",
+      "easy"
+    ],
+    [
+      "Nowruz marks the beginning of which season in the Northern Hemisphere?",
+      [
+        "Spring",
+        "Summer",
+        "Autumn",
+        "Winter"
+      ],
+      0,
+      "Nowruz is celebrated at the spring equinox.",
+      "medium"
+    ],
+    [
+      "The traditional garment called a sari is commonly worn in which region?",
+      [
+        "South Asia",
+        "Scandinavia",
+        "West Africa",
+        "Central America"
+      ],
+      0,
+      "The sari is a traditional garment worn in parts of South Asia.",
+      "easy"
+    ],
+    [
+      "Which country is especially associated with the tea ceremony called chanoyu?",
+      [
+        "Japan",
+        "China",
+        "India",
+        "South Korea"
+      ],
+      0,
+      "Chanoyu is the Japanese tea ceremony.",
+      "medium"
+    ],
+    [
+      "The Maasai people are especially associated with which two countries?",
+      [
+        "Kenya and Tanzania",
+        "Ghana and Togo",
+        "Egypt and Libya",
+        "Angola and Namibia"
+      ],
+      0,
+      "Maasai communities live mainly in Kenya and Tanzania.",
+      "medium"
+    ],
+    [
+      "Which festival in Brazil is famous for large samba parades?",
+      [
+        "Carnival",
+        "Oktoberfest",
+        "Songkran",
+        "Holi"
+      ],
+      0,
+      "Brazilian Carnival is famous for samba performances and parades.",
+      "easy"
+    ],
+    [
+      "The traditional Korean dress is known by what name?",
+      [
+        "Hanbok",
+        "Kimono",
+        "Cheongsam",
+        "Dirndl"
+      ],
+      0,
+      "Hanbok is traditional Korean clothing.",
+      "medium"
+    ],
+    [
+      "Which country is home to the traditional Māori haka?",
+      [
+        "New Zealand",
+        "Fiji",
+        "Samoa",
+        "Tonga"
+      ],
+      0,
+      "The haka is a Māori ceremonial performance from New Zealand.",
+      "easy"
+    ],
+    [
+      "The celebration of Songkran is best known as a New Year festival in which country?",
+      [
+        "Thailand",
+        "Vietnam",
+        "Laos",
+        "Cambodia"
+      ],
+      0,
+      "Songkran is the Thai traditional New Year festival.",
+      "hard"
+    ],
+    [
+      "Which instrument is strongly associated with traditional Scottish music?",
+      [
+        "Bagpipes",
+        "Sitar",
+        "Kora",
+        "Shamisen"
+      ],
+      0,
+      "Bagpipes are strongly associated with Scottish musical traditions.",
+      "easy"
+    ]
+  ],
+  "history": [
+    [
+      "Which ancient city was the capital of the Aztec Empire?",
+      [
+        "Tenochtitlan",
+        "Chichén Itzá",
+        "Teotihuacan",
+        "Cuzco"
+      ],
+      0,
+      "Tenochtitlan was the Aztec capital, on the site of modern Mexico City.",
+      "medium"
+    ],
+    [
+      "The Rosetta Stone helped scholars decipher which writing system?",
+      [
+        "Egyptian hieroglyphs",
+        "Cuneiform",
+        "Linear B",
+        "Runes"
+      ],
+      0,
+      "The Rosetta Stone was key to deciphering Egyptian hieroglyphs.",
+      "medium"
+    ],
+    [
+      "Which West African empire was ruled by Mansa Musa?",
+      [
+        "Mali Empire",
+        "Songhai Empire",
+        "Ghana Empire",
+        "Benin Empire"
+      ],
+      0,
+      "Mansa Musa ruled the Mali Empire in the 14th century.",
+      "hard"
+    ],
+    [
+      "The ancient city of Carthage was located in modern-day which country?",
+      [
+        "Tunisia",
+        "Morocco",
+        "Egypt",
+        "Libya"
+      ],
+      0,
+      "Carthage was near modern Tunis in Tunisia.",
+      "medium"
+    ],
+    [
+      "Which wall divided Berlin during the Cold War?",
+      [
+        "Berlin Wall",
+        "Hadrian's Wall",
+        "Great Wall",
+        "Western Wall"
+      ],
+      0,
+      "The Berlin Wall divided East and West Berlin.",
+      "easy"
+    ],
+    [
+      "Which civilization built the city of Tikal?",
+      [
+        "Maya",
+        "Inca",
+        "Aztec",
+        "Olmec"
+      ],
+      0,
+      "Tikal was a major city of the ancient Maya civilization.",
+      "medium"
+    ],
+    [
+      "The ancient library of Alexandria was in which country?",
+      [
+        "Egypt",
+        "Greece",
+        "Turkey",
+        "Iraq"
+      ],
+      0,
+      "The Library of Alexandria was in Egypt.",
+      "easy"
+    ],
+    [
+      "Which explorer's 1492 voyage reached the Caribbean?",
+      [
+        "Christopher Columbus",
+        "Ferdinand Magellan",
+        "James Cook",
+        "Vasco da Gama"
+      ],
+      0,
+      "Columbus's 1492 expedition reached islands in the Caribbean.",
+      "easy"
+    ],
+    [
+      "Which empire was centred on Constantinople for much of its history?",
+      [
+        "Byzantine Empire",
+        "Mongol Empire",
+        "Mali Empire",
+        "Inca Empire"
+      ],
+      0,
+      "Constantinople was the capital of the Byzantine Empire.",
+      "hard"
+    ],
+    [
+      "The ancient city of Timbuktu is in which modern country?",
+      [
+        "Mali",
+        "Niger",
+        "Chad",
+        "Senegal"
+      ],
+      0,
+      "Timbuktu is a historic city in Mali.",
+      "medium"
+    ]
+  ],
+  "food": [
+    [
+      "Pho is a noodle soup strongly associated with which country?",
+      [
+        "Vietnam",
+        "Japan",
+        "Thailand",
+        "China"
+      ],
+      0,
+      "Pho is a well-known Vietnamese noodle soup.",
+      "easy"
+    ],
+    [
+      "Which country is the birthplace of pizza as we know it today?",
+      [
+        "Italy",
+        "Greece",
+        "France",
+        "Turkey"
+      ],
+      0,
+      "Modern pizza developed in Naples, Italy.",
+      "easy"
+    ],
+    [
+      "Jollof rice is especially popular in which region?",
+      [
+        "West Africa",
+        "East Asia",
+        "Northern Europe",
+        "South America"
+      ],
+      0,
+      "Jollof rice is a celebrated dish across West Africa.",
+      "medium"
+    ],
+    [
+      "Which spice gives many dishes their bright yellow colour?",
+      [
+        "Turmeric",
+        "Cinnamon",
+        "Black pepper",
+        "Clove"
+      ],
+      0,
+      "Turmeric gives food a distinctive golden-yellow colour.",
+      "easy"
+    ],
+    [
+      "Arepas are a traditional food associated with Venezuela and which neighbour?",
+      [
+        "Colombia",
+        "Brazil",
+        "Chile",
+        "Peru"
+      ],
+      0,
+      "Arepas are especially popular in Venezuela and Colombia.",
+      "medium"
+    ],
+    [
+      "Which country is known for the dish moussaka?",
+      [
+        "Greece",
+        "Norway",
+        "Japan",
+        "Mexico"
+      ],
+      0,
+      "Moussaka is widely associated with Greek cuisine.",
+      "easy"
+    ],
+    [
+      "In which country did the dish pad thai become a national favourite?",
+      [
+        "Thailand",
+        "Cambodia",
+        "Malaysia",
+        "Indonesia"
+      ],
+      0,
+      "Pad thai is a well-known Thai stir-fried noodle dish.",
+      "medium"
+    ],
+    [
+      "Which grain is traditionally used to make Ethiopian injera?",
+      [
+        "Teff",
+        "Wheat",
+        "Barley",
+        "Rice"
+      ],
+      0,
+      "Injera is traditionally made using teff flour.",
+      "hard"
+    ],
+    [
+      "Which country is especially associated with maple syrup production?",
+      [
+        "Canada",
+        "Mexico",
+        "Spain",
+        "Egypt"
+      ],
+      0,
+      "Canada, particularly Quebec, is a major maple syrup producer.",
+      "easy"
+    ],
+    [
+      "Which fruit is the main ingredient in traditional Brazilian açaí bowls?",
+      [
+        "Açaí berry",
+        "Coconut",
+        "Guava",
+        "Passion fruit"
+      ],
+      0,
+      "Açaí bowls are made using the dark-purple açaí berry.",
+      "medium"
+    ]
+  ],
+  "wildlife": [
+    [
+      "Which bird is famous for its ability to mimic human speech?",
+      [
+        "Parrot",
+        "Ostrich",
+        "Penguin",
+        "Flamingo"
+      ],
+      0,
+      "Many parrot species can imitate sounds, including human speech.",
+      "easy"
+    ],
+    [
+      "Which mammal lays eggs?",
+      [
+        "Platypus",
+        "Dolphin",
+        "Koala",
+        "Lion"
+      ],
+      0,
+      "The platypus is an egg-laying mammal.",
+      "medium"
+    ],
+    [
+      "The giant panda is native to which country?",
+      [
+        "China",
+        "India",
+        "Nepal",
+        "Japan"
+      ],
+      0,
+      "Giant pandas are native to mountain forests in China.",
+      "easy"
+    ],
+    [
+      "Which animal is known for changing colour to blend into its surroundings?",
+      [
+        "Chameleon",
+        "Meerkat",
+        "Bison",
+        "Otter"
+      ],
+      0,
+      "Chameleons can change colour for communication and camouflage.",
+      "easy"
+    ],
+    [
+      "What is the largest species of shark?",
+      [
+        "Whale shark",
+        "Great white shark",
+        "Tiger shark",
+        "Hammerhead shark"
+      ],
+      0,
+      "The whale shark is the largest living fish.",
+      "medium"
+    ],
+    [
+      "Which African animal is known for its black-and-white stripes?",
+      [
+        "Zebra",
+        "Giraffe",
+        "Warthog",
+        "Hyena"
+      ],
+      0,
+      "Zebras are recognised by their distinctive stripes.",
+      "easy"
+    ],
+    [
+      "Which animal is the only mammal capable of true sustained flight?",
+      [
+        "Bat",
+        "Flying squirrel",
+        "Sugar glider",
+        "Colugo"
+      ],
+      0,
+      "Bats are the only mammals capable of powered flight.",
+      "hard"
+    ],
+    [
+      "The Komodo dragon is native to which country?",
+      [
+        "Indonesia",
+        "Australia",
+        "Philippines",
+        "Malaysia"
+      ],
+      0,
+      "Komodo dragons live on several Indonesian islands.",
+      "medium"
+    ],
+    [
+      "Which marine animal has three hearts?",
+      [
+        "Octopus",
+        "Dolphin",
+        "Sea turtle",
+        "Seahorse"
+      ],
+      0,
+      "An octopus has three hearts.",
+      "hard"
+    ],
+    [
+      "Which animal is a major pollinator of many flowering plants?",
+      [
+        "Bee",
+        "Crocodile",
+        "Shark",
+        "Eagle"
+      ],
+      0,
+      "Bees transfer pollen between flowers as they collect nectar.",
+      "easy"
+    ]
+  ],
+  "landmarks": [
+    [
+      "The ancient Parthenon stands in which city?",
+      [
+        "Athens",
+        "Rome",
+        "Istanbul",
+        "Cairo"
+      ],
+      0,
+      "The Parthenon stands on the Acropolis in Athens.",
+      "easy"
+    ],
+    [
+      "The Statue of Liberty was a gift to the United States from which country?",
+      [
+        "France",
+        "Spain",
+        "Canada",
+        "Italy"
+      ],
+      0,
+      "France gifted the Statue of Liberty to the United States.",
+      "medium"
+    ],
+    [
+      "Which country is home to the ancient city of Bagan?",
+      [
+        "Myanmar",
+        "Thailand",
+        "Laos",
+        "Nepal"
+      ],
+      0,
+      "Bagan is a historic temple city in Myanmar.",
+      "hard"
+    ],
+    [
+      "The Sagrada Família is a famous basilica in which city?",
+      [
+        "Barcelona",
+        "Lisbon",
+        "Seville",
+        "Valencia"
+      ],
+      0,
+      "The Sagrada Família is in Barcelona, Spain.",
+      "easy"
+    ],
+    [
+      "Which country contains the ancient stone circle of Stonehenge?",
+      [
+        "United Kingdom",
+        "Ireland",
+        "France",
+        "Germany"
+      ],
+      0,
+      "Stonehenge is in Wiltshire, England.",
+      "easy"
+    ],
+    [
+      "The Moai statues are found on which island?",
+      [
+        "Easter Island",
+        "Bali",
+        "Madagascar",
+        "Crete"
+      ],
+      0,
+      "The Moai were created by the Rapa Nui people on Easter Island.",
+      "medium"
+    ],
+    [
+      "Which city is home to the Blue Mosque?",
+      [
+        "Istanbul",
+        "Ankara",
+        "Izmir",
+        "Bursa"
+      ],
+      0,
+      "The Blue Mosque is in Istanbul, Türkiye.",
+      "medium"
+    ],
+    [
+      "The ancient city of Chichén Itzá is in which country?",
+      [
+        "Mexico",
+        "Guatemala",
+        "Belize",
+        "Honduras"
+      ],
+      0,
+      "Chichén Itzá is a Maya archaeological site in Mexico.",
+      "easy"
+    ],
+    [
+      "Which country is home to the mountain fortress of Sigiriya?",
+      [
+        "Sri Lanka",
+        "India",
+        "Nepal",
+        "Bhutan"
+      ],
+      0,
+      "Sigiriya is an ancient rock fortress in Sri Lanka.",
+      "hard"
+    ],
+    [
+      "The Atomium is a landmark in which city?",
+      [
+        "Brussels",
+        "Amsterdam",
+        "Paris",
+        "Berlin"
+      ],
+      0,
+      "The Atomium is a landmark in Brussels, Belgium.",
+      "medium"
+    ]
+  ],
+  "languages": [
+    [
+      "Which language is primarily spoken in Iran?",
+      [
+        "Persian (Farsi)",
+        "Arabic",
+        "Turkish",
+        "Kurdish"
+      ],
+      0,
+      "Persian, also called Farsi, is Iran's main official language.",
+      "easy"
+    ],
+    [
+      "Which language uses the Hangul writing system?",
+      [
+        "Korean",
+        "Japanese",
+        "Thai",
+        "Vietnamese"
+      ],
+      0,
+      "Hangul is the Korean alphabet.",
+      "easy"
+    ],
+    [
+      "What is the official language of Angola?",
+      [
+        "Portuguese",
+        "French",
+        "English",
+        "Spanish"
+      ],
+      0,
+      "Portuguese is the official language of Angola.",
+      "medium"
+    ],
+    [
+      "Which language family includes Hindi and Bengali?",
+      [
+        "Indo-European",
+        "Sino-Tibetan",
+        "Uralic",
+        "Dravidian"
+      ],
+      0,
+      "Hindi and Bengali are Indo-Aryan languages within the Indo-European family.",
+      "hard"
+    ],
+    [
+      "Which language is widely spoken in Tanzania alongside English?",
+      [
+        "Swahili",
+        "Amharic",
+        "Wolof",
+        "Afrikaans"
+      ],
+      0,
+      "Swahili is widely spoken and is a national language of Tanzania.",
+      "easy"
+    ],
+    [
+      "Which language is the main official language of Egypt?",
+      [
+        "Arabic",
+        "Hebrew",
+        "Persian",
+        "Turkish"
+      ],
+      0,
+      "Arabic is Egypt's official language.",
+      "easy"
+    ],
+    [
+      "Which language is spoken by many people in the Netherlands?",
+      [
+        "Dutch",
+        "Danish",
+        "German",
+        "Norwegian"
+      ],
+      0,
+      "Dutch is the official language of the Netherlands.",
+      "easy"
+    ],
+    [
+      "The Cyrillic alphabet is used to write which language?",
+      [
+        "Russian",
+        "Spanish",
+        "Arabic",
+        "Swahili"
+      ],
+      0,
+      "Russian is written using a Cyrillic alphabet.",
+      "medium"
+    ],
+    [
+      "Which language is widely spoken in the Brazilian state of São Paulo?",
+      [
+        "Portuguese",
+        "Spanish",
+        "French",
+        "Italian"
+      ],
+      0,
+      "Portuguese is the language spoken across Brazil, including São Paulo.",
+      "easy"
+    ],
+    [
+      "Which language is an official language of Ethiopia?",
+      [
+        "Amharic",
+        "Zulu",
+        "Shona",
+        "Somali only"
+      ],
+      0,
+      "Amharic is a federal working language of Ethiopia.",
+      "hard"
+    ]
+  ],
+  "sports": [
+    [
+      "Which country won the first men's FIFA World Cup in 1930?",
+      [
+        "Uruguay",
+        "Brazil",
+        "Italy",
+        "Argentina"
+      ],
+      0,
+      "Uruguay won the inaugural FIFA World Cup in 1930.",
+      "hard"
+    ],
+    [
+      "In which sport would you perform a slam dunk?",
+      [
+        "Basketball",
+        "Volleyball",
+        "Handball",
+        "Netball"
+      ],
+      0,
+      "A slam dunk is a scoring move in basketball.",
+      "easy"
+    ],
+    [
+      "The All England Club hosts which major tennis tournament?",
+      [
+        "Wimbledon",
+        "US Open",
+        "French Open",
+        "Australian Open"
+      ],
+      0,
+      "The All England Club hosts Wimbledon.",
+      "medium"
+    ],
+    [
+      "Which country is strongly associated with the sport of sumo?",
+      [
+        "Japan",
+        "China",
+        "South Korea",
+        "Mongolia"
+      ],
+      0,
+      "Sumo is a traditional Japanese wrestling sport.",
+      "easy"
+    ],
+    [
+      "How many events make up a standard decathlon?",
+      [
+        "Ten",
+        "Eight",
+        "Twelve",
+        "Seven"
+      ],
+      0,
+      "A decathlon consists of ten track and field events.",
+      "medium"
+    ],
+    [
+      "Which sport uses the terms 'birdie' and 'eagle'?",
+      [
+        "Golf",
+        "Tennis",
+        "Cricket",
+        "Hockey"
+      ],
+      0,
+      "Birdie and eagle are golf scoring terms.",
+      "easy"
+    ],
+    [
+      "The Dakar Rally is named after the capital of which country?",
+      [
+        "Senegal",
+        "Morocco",
+        "Kenya",
+        "Algeria"
+      ],
+      0,
+      "Dakar is the capital of Senegal.",
+      "hard"
+    ],
+    [
+      "Which country hosted the 2008 Summer Olympic Games?",
+      [
+        "China",
+        "Greece",
+        "Australia",
+        "Japan"
+      ],
+      0,
+      "Beijing, China, hosted the 2008 Summer Olympics.",
+      "medium"
+    ],
+    [
+      "In rugby union, how many points is a try worth?",
+      [
+        "Five",
+        "Three",
+        "Two",
+        "Six"
+      ],
+      0,
+      "A try in rugby union is worth five points.",
+      "hard"
+    ],
+    [
+      "Which sport features the Tour de France?",
+      [
+        "Road cycling",
+        "Sailing",
+        "Motor racing",
+        "Athletics"
+      ],
+      0,
+      "The Tour de France is a major professional road cycling race.",
+      "easy"
+    ]
+  ]
+};
+for (const [topic, items] of Object.entries(v3QuestionBank)) banks[topic].push(...items);
+
+// WorldWise question expansion: 24 fresh questions across all 12 categories.
+banks.geography.push(
+  ['Which African country is home to Mount Kenya?', ['Kenya', 'Uganda', 'Tanzania', 'Ethiopia'], 0, 'Mount Kenya is the highest mountain in Kenya and the second-highest in Africa.', 'medium'],
+  ['Which ocean lies between Africa and Australia?', ['Atlantic Ocean', 'Indian Ocean', 'Arctic Ocean', 'Southern Ocean'], 1, 'The Indian Ocean separates eastern Africa from western Australia.', 'easy']
+);
+banks.capitals.push(
+  ['What is the capital of Rwanda?', ['Kigali', 'Bujumbura', 'Goma', 'Kampala'], 0, 'Kigali is the capital and largest city of Rwanda.', 'easy'],
+  ['What is the capital of Portugal?', ['Porto', 'Lisbon', 'Faro', 'Braga'], 1, 'Lisbon is the capital of Portugal.', 'easy']
+);
+banks.flags.push(
+  ['Which country has a flag featuring a yellow sun with 32 rays?', ['Kazakhstan', 'Kyrgyzstan', 'Uzbekistan', 'Tajikistan'], 0, 'Kazakhstan’s flag features a golden sun with 32 rays above a soaring eagle.', 'medium'],
+  ['Which country has a red flag with a white crescent and star?', ['Turkey', 'Japan', 'Austria', 'Ghana'], 0, 'Turkey’s national flag has a white crescent and star on a red field.', 'easy']
+);
+banks.culture.push(
+  ['The festival of Holi is especially associated with which country?', ['India', 'Japan', 'Egypt', 'Peru'], 0, 'Holi is a spring festival widely celebrated in India and by communities around the world.', 'easy'],
+  ['The traditional dance called the siva is associated with which Pacific island country?', ['Samoa', 'Iceland', 'Madagascar', 'Malta'], 0, 'Siva is a traditional Samoan dance.', 'medium']
+);
+banks.history.push(
+  ['Which city was the centre of the ancient Mali Empire under Mansa Musa?', ['Timbuktu', 'Carthage', 'Alexandria', 'Mombasa'], 0, 'Timbuktu became an important centre of learning and trade in the Mali Empire.', 'medium'],
+  ['In which year did Zambia gain independence?', ['1964', '1958', '1970', '1980'], 0, 'Zambia became independent on 24 October 1964.', 'easy']
+);
+banks.food.push(
+  ['Which grain is traditionally used to make Ethiopian injera?', ['Teff', 'Barley', 'Oats', 'Millet'], 0, 'Teff is the traditional grain used to make many types of Ethiopian injera.', 'medium'],
+  ['Pho is a well-known noodle soup from which country?', ['Vietnam', 'Japan', 'China', 'Malaysia'], 0, 'Pho is a Vietnamese noodle soup, commonly served with broth and herbs.', 'easy']
+);
+banks.wildlife.push(
+  ['Which African animal is known for its very long neck?', ['Giraffe', 'Zebra', 'Warthog', 'Hyena'], 0, 'The giraffe is the tallest living land animal.', 'easy'],
+  ['Which animal is the largest living reptile?', ['Saltwater crocodile', 'Komodo dragon', 'Green sea turtle', 'Nile monitor'], 0, 'The saltwater crocodile is the largest living reptile.', 'medium']
+);
+banks.landmarks.push(
+  ['The ancient city of Great Zimbabwe is in which country?', ['Zimbabwe', 'Zambia', 'Mozambique', 'Malawi'], 0, 'Great Zimbabwe is a historic stone city in southeastern Zimbabwe.', 'easy'],
+  ['The Blue Mosque is a famous landmark in which city?', ['Istanbul', 'Cairo', 'Tehran', 'Amman'], 0, 'The Blue Mosque, also known as the Sultan Ahmed Mosque, is in Istanbul.', 'medium']
+);
+banks.languages.push(
+  ['Which language is widely spoken in the Democratic Republic of the Congo?', ['Lingala', 'Icelandic', 'Korean', 'Finnish'], 0, 'Lingala is one of the widely used national languages of the Democratic Republic of the Congo.', 'medium'],
+  ['Which language is the main official language of Mozambique?', ['Portuguese', 'Arabic', 'German', 'Dutch'], 0, 'Portuguese is the official language of Mozambique.', 'easy']
+);
+banks.sports.push(
+  ['In which sport would you perform a slam dunk?', ['Basketball', 'Volleyball', 'Tennis', 'Hockey'], 0, 'A slam dunk is a scoring move in basketball.', 'easy'],
+  ['The Africa Cup of Nations is a major competition in which sport?', ['Football', 'Rugby', 'Cricket', 'Athletics'], 0, 'The Africa Cup of Nations is the major national-team football tournament in Africa.', 'easy']
+);
+banks.currencies.push(
+  ['What is the currency of Egypt?', ['Egyptian pound', 'Dinar', 'Dirham', 'Birr'], 0, 'Egypt uses the Egyptian pound.', 'medium'],
+  ['What is the currency of Tanzania?', ['Tanzanian shilling', 'Kwacha', 'Rand', 'Cedi'], 0, 'Tanzania uses the Tanzanian shilling.', 'easy']
+);
+banks.continents.push(
+  ['Which continent is the country of Chile located in?', ['South America', 'Africa', 'Europe', 'Asia'], 0, 'Chile is a long, narrow country on the western edge of South America.', 'easy'],
+  ['Which continent contains the country of Laos?', ['Asia', 'Europe', 'Africa', 'South America'], 0, 'Laos is a country in Southeast Asia.', 'easy']
+);
+
+
+const expertQuestionBank = {
+  "geography": [
+    [
+      "Which strait separates the Malay Peninsula from the Indonesian island of Sumatra?",
+      [
+        "Strait of Malacca",
+        "Sunda Strait",
+        "Lombok Strait",
+        "Makassar Strait"
+      ],
+      0,
+      "The Strait of Malacca lies between the Malay Peninsula and Sumatra.",
+      "expert"
+    ],
+    [
+      "Which African lake is the world's second-largest freshwater lake by surface area?",
+      [
+        "Lake Victoria",
+        "Lake Tanganyika",
+        "Lake Chad",
+        "Lake Malawi"
+      ],
+      0,
+      "Lake Victoria is second only to Lake Superior by surface area.",
+      "expert"
+    ],
+    [
+      "The Wakhan Corridor belongs to which country?",
+      [
+        "Kyrgyzstan",
+        "Pakistan",
+        "Tajikistan",
+        "Afghanistan"
+      ],
+      3,
+      "The narrow Wakhan Corridor extends east from Afghanistan.",
+      "expert"
+    ],
+    [
+      "Which river forms much of the border between the United States and Mexico?",
+      [
+        "Colorado River",
+        "Rio Grande",
+        "Mississippi River",
+        "Columbia River"
+      ],
+      1,
+      "The Rio Grande forms a long section of the US–Mexico border.",
+      "expert"
+    ],
+    [
+      "Which is the deepest known point in the world's oceans?",
+      [
+        "Challenger Deep",
+        "Puerto Rico Trench",
+        "Java Trench",
+        "Milwaukee Deep"
+      ],
+      0,
+      "Challenger Deep is in the Mariana Trench.",
+      "expert"
+    ],
+    [
+      "Which plateau is often called the Roof of the World?",
+      [
+        "Colorado Plateau",
+        "Iranian Plateau",
+        "Deccan Plateau",
+        "Tibetan Plateau"
+      ],
+      3,
+      "The Tibetan Plateau is the world's highest and largest plateau.",
+      "expert"
+    ],
+    [
+      "Which desert spans parts of Botswana, Namibia and South Africa?",
+      [
+        "Danakil Desert",
+        "Kalahari Desert",
+        "Sahara Desert",
+        "Namib Desert"
+      ],
+      1,
+      "The Kalahari covers much of Botswana and extends into neighbouring countries.",
+      "expert"
+    ],
+    [
+      "Which channel separates Madagascar from mainland Africa?",
+      [
+        "Taiwan Strait",
+        "English Channel",
+        "Bering Strait",
+        "Mozambique Channel"
+      ],
+      3,
+      "The Mozambique Channel lies between Madagascar and Mozambique.",
+      "expert"
+    ],
+    [
+      "Which mountain is the highest outside Asia?",
+      [
+        "Mont Blanc",
+        "Kilimanjaro",
+        "Denali",
+        "Aconcagua"
+      ],
+      3,
+      "Aconcagua in the Andes is the highest peak outside Asia.",
+      "expert"
+    ],
+    [
+      "Which country contains the geographic region of Transylvania?",
+      [
+        "Bulgaria",
+        "Serbia",
+        "Romania",
+        "Hungary"
+      ],
+      2,
+      "Transylvania is a historic region in central Romania.",
+      "expert"
+    ],
+    [
+      "Which river passes through Vienna, Bratislava, Budapest and Belgrade?",
+      [
+        "Elbe",
+        "Vistula",
+        "Rhine",
+        "Danube"
+      ],
+      3,
+      "The Danube flows through or along the borders of these European capitals.",
+      "expert"
+    ],
+    [
+      "Which African country contains the Ténéré Desert?",
+      [
+        "Niger",
+        "Angola",
+        "Uganda",
+        "Ghana"
+      ],
+      0,
+      "The Ténéré is a desert region in the central Sahara, mainly in Niger.",
+      "expert"
+    ],
+    [
+      "Which sea is the saltiest large body of water commonly known as a sea?",
+      [
+        "Dead Sea",
+        "Black Sea",
+        "Caspian Sea",
+        "Baltic Sea"
+      ],
+      0,
+      "The Dead Sea has extremely high salinity and is a hypersaline lake.",
+      "expert"
+    ],
+    [
+      "Which tectonic plate carries most of the Indian subcontinent?",
+      [
+        "Eurasian Plate",
+        "African Plate",
+        "Arabian Plate",
+        "Indian Plate"
+      ],
+      3,
+      "The Indian Plate moves north and collides with the Eurasian Plate.",
+      "expert"
+    ],
+    [
+      "Which is the largest bay in the world by area?",
+      [
+        "Hudson Bay",
+        "Baffin Bay",
+        "Bay of Bengal",
+        "Gulf of Guinea"
+      ],
+      2,
+      "The Bay of Bengal is the world's largest bay.",
+      "expert"
+    ],
+    [
+      "Which country has the longest coastline in mainland Africa?",
+      [
+        "Somalia",
+        "Mozambique",
+        "South Africa",
+        "Morocco"
+      ],
+      0,
+      "Somalia has Africa's longest mainland coastline.",
+      "expert"
+    ],
+    [
+      "Which European mountain range separates Spain from France?",
+      [
+        "Carpathians",
+        "Apennines",
+        "Pyrenees",
+        "Dinaric Alps"
+      ],
+      2,
+      "The Pyrenees form a natural boundary between Spain and France.",
+      "expert"
+    ],
+    [
+      "Which river drains Lake Baikal?",
+      [
+        "Amur River",
+        "Angara River",
+        "Yenisei River",
+        "Lena River"
+      ],
+      1,
+      "The Angara is the only river flowing out of Lake Baikal.",
+      "expert"
+    ]
+  ],
+  "capitals": [
+    [
+      "What is the constitutional capital of Bolivia?",
+      [
+        "La Paz",
+        "Sucre",
+        "Santa Cruz de la Sierra",
+        "Cochabamba"
+      ],
+      1,
+      "Sucre is the constitutional capital; La Paz is the seat of government.",
+      "expert"
+    ],
+    [
+      "Which country's capital is Ngerulmud?",
+      [
+        "Marshall Islands",
+        "Palau",
+        "Kiribati",
+        "Federated States of Micronesia"
+      ],
+      1,
+      "Ngerulmud is the capital of Palau.",
+      "expert"
+    ],
+    [
+      "What is the capital of Bhutan?",
+      [
+        "Punakha",
+        "Thimphu",
+        "Phuentsholing",
+        "Paro"
+      ],
+      1,
+      "Thimphu is Bhutan's capital.",
+      "expert"
+    ],
+    [
+      "What is the capital of Moldova?",
+      [
+        "Cahul",
+        "Tiraspol",
+        "Bălți",
+        "Chișinău"
+      ],
+      3,
+      "Chișinău is the capital and largest city of Moldova.",
+      "expert"
+    ],
+    [
+      "Which city is the capital of Montenegro?",
+      [
+        "Budva",
+        "Kotor",
+        "Podgorica",
+        "Cetinje"
+      ],
+      2,
+      "Podgorica is the capital; Cetinje is the historic royal capital.",
+      "expert"
+    ],
+    [
+      "What is the capital of Eritrea?",
+      [
+        "Massawa",
+        "Asmara",
+        "Keren",
+        "Assab"
+      ],
+      1,
+      "Asmara is Eritrea's capital.",
+      "expert"
+    ],
+    [
+      "What is the capital of Suriname?",
+      [
+        "Nieuw Nickerie",
+        "Paramaribo",
+        "Lelydorp",
+        "Albina"
+      ],
+      1,
+      "Paramaribo is Suriname's capital on the Suriname River.",
+      "expert"
+    ],
+    [
+      "Which city is the capital of Laos?",
+      [
+        "Savannakhet",
+        "Vientiane",
+        "Pakse",
+        "Luang Prabang"
+      ],
+      1,
+      "Vientiane is the capital of Laos.",
+      "expert"
+    ],
+    [
+      "What is the capital of Kyrgyzstan?",
+      [
+        "Osh",
+        "Bishkek",
+        "Karakol",
+        "Naryn"
+      ],
+      1,
+      "Bishkek is Kyrgyzstan's capital.",
+      "expert"
+    ],
+    [
+      "What is the capital of Timor-Leste?",
+      [
+        "Dili",
+        "Baucau",
+        "Suai",
+        "Maliana"
+      ],
+      0,
+      "Dili is the capital of Timor-Leste.",
+      "expert"
+    ],
+    [
+      "Which city is the capital of Burkina Faso?",
+      [
+        "Bobo-Dioulasso",
+        "Banfora",
+        "Koudougou",
+        "Ouagadougou"
+      ],
+      3,
+      "Ouagadougou is Burkina Faso's capital.",
+      "expert"
+    ],
+    [
+      "What is the capital of Comoros?",
+      [
+        "Domoni",
+        "Mutsamudu",
+        "Moroni",
+        "Fomboni"
+      ],
+      2,
+      "Moroni is the capital of the Comoros.",
+      "expert"
+    ],
+    [
+      "Which city is the capital of Tajikistan?",
+      [
+        "Dushanbe",
+        "Kulob",
+        "Khujand",
+        "Qurghonteppa"
+      ],
+      0,
+      "Dushanbe is Tajikistan's capital.",
+      "expert"
+    ],
+    [
+      "What is the capital of Cabo Verde?",
+      [
+        "Assomada",
+        "Tarrafal",
+        "Mindelo",
+        "Praia"
+      ],
+      3,
+      "Praia is the capital on Santiago Island.",
+      "expert"
+    ],
+    [
+      "Which city is the capital of Slovenia?",
+      [
+        "Koper",
+        "Ljubljana",
+        "Celje",
+        "Maribor"
+      ],
+      1,
+      "Ljubljana is Slovenia's capital.",
+      "expert"
+    ],
+    [
+      "What is the capital of Mauritania?",
+      [
+        "Atar",
+        "Rosso",
+        "Nouadhibou",
+        "Nouakchott"
+      ],
+      3,
+      "Nouakchott is Mauritania's capital.",
+      "expert"
+    ],
+    [
+      "What is the capital of Brunei?",
+      [
+        "Bandar Seri Begawan",
+        "Tutong",
+        "Seria",
+        "Kuala Belait"
+      ],
+      0,
+      "Bandar Seri Begawan is Brunei's capital.",
+      "expert"
+    ],
+    [
+      "Which city is the capital of North Macedonia?",
+      [
+        "Ohrid",
+        "Tetovo",
+        "Skopje",
+        "Bitola"
+      ],
+      2,
+      "Skopje is North Macedonia's capital.",
+      "expert"
+    ]
+  ],
+  "flags": [
+    [
+      "Which country has a flag featuring a cedar tree?",
+      [
+        "Cyprus",
+        "Tunisia",
+        "Jordan",
+        "Lebanon"
+      ],
+      3,
+      "The Lebanese flag has a green cedar between two red bands.",
+      "expert"
+    ],
+    [
+      "Which country has a non-rectangular national flag shaped with two stacked pennants?",
+      [
+        "Mongolia",
+        "Nepal",
+        "Sri Lanka",
+        "Bhutan"
+      ],
+      1,
+      "Nepal's flag consists of two crimson triangular pennants.",
+      "expert"
+    ],
+    [
+      "A white cross on a red field is the flag of which country?",
+      [
+        "Switzerland",
+        "Austria",
+        "Georgia",
+        "Denmark"
+      ],
+      0,
+      "Switzerland's national flag is a white equilateral cross on red.",
+      "expert"
+    ],
+    [
+      "Which country's flag features a black double-headed eagle?",
+      [
+        "Serbia",
+        "Montenegro",
+        "Albania",
+        "North Macedonia"
+      ],
+      2,
+      "Albania's red flag features a black double-headed eagle.",
+      "expert"
+    ],
+    [
+      "Which country has a flag with a dragon across a green and white field?",
+      [
+        "Malta",
+        "Wales",
+        "Bhutan",
+        "China"
+      ],
+      1,
+      "The Welsh flag features a red dragon on white and green.",
+      "expert"
+    ],
+    [
+      "Which country's flag includes the Southern Cross constellation and the Union Jack?",
+      [
+        "Fiji",
+        "New Zealand",
+        "Samoa",
+        "Tonga"
+      ],
+      1,
+      "New Zealand's flag combines the Union Jack with four red stars.",
+      "expert"
+    ],
+    [
+      "Which country has a flag with a golden sun and an eagle on a sky-blue field?",
+      [
+        "Uzbekistan",
+        "Mongolia",
+        "Kazakhstan",
+        "Kyrgyzstan"
+      ],
+      2,
+      "Kazakhstan's flag displays a golden sun above a soaring steppe eagle.",
+      "expert"
+    ],
+    [
+      "Which country's flag features a yellow star above a yellow bird-of-paradise?",
+      [
+        "Fiji",
+        "Papua New Guinea",
+        "Solomon Islands",
+        "Vanuatu"
+      ],
+      1,
+      "Papua New Guinea's flag includes the Raggiana bird-of-paradise and Southern Cross.",
+      "expert"
+    ],
+    [
+      "Which country has a flag showing a wheel with 24 spokes?",
+      [
+        "Pakistan",
+        "Sri Lanka",
+        "Bangladesh",
+        "India"
+      ],
+      3,
+      "India's flag has the navy-blue Ashoka Chakra with 24 spokes.",
+      "expert"
+    ],
+    [
+      "Which country's flag has a red disc offset toward the hoist on a white field?",
+      [
+        "Bangladesh",
+        "Japan",
+        "Palau",
+        "Laos"
+      ],
+      0,
+      "Bangladesh's red disc is placed slightly left of centre.",
+      "expert"
+    ],
+    [
+      "Which country has a flag featuring a map of its territory?",
+      [
+        "Croatia",
+        "Cyprus",
+        "Greece",
+        "Malta"
+      ],
+      1,
+      "Cyprus's flag depicts the island in copper above olive branches.",
+      "expert"
+    ],
+    [
+      "Which country's flag contains a black star on red, yellow and green horizontal stripes?",
+      [
+        "Ghana",
+        "Senegal",
+        "Cameroon",
+        "Guinea"
+      ],
+      0,
+      "Ghana's flag has a black five-pointed star in its centre.",
+      "expert"
+    ],
+    [
+      "Which country uses a flag with a blue triangle and a white star beside red and green bands?",
+      [
+        "Comoros",
+        "Somalia",
+        "Eritrea",
+        "Djibouti"
+      ],
+      3,
+      "Djibouti's flag has a white star inside a red triangle.",
+      "expert"
+    ],
+    [
+      "Which country's flag includes a traditional shield and two spears?",
+      [
+        "Botswana",
+        "Eswatini",
+        "Namibia",
+        "Lesotho"
+      ],
+      1,
+      "Eswatini's flag features a Nguni shield and spears.",
+      "expert"
+    ],
+    [
+      "Which country has a flag with a red field and a white crescent and star?",
+      [
+        "Turkey",
+        "Pakistan",
+        "Algeria",
+        "Tunisia"
+      ],
+      3,
+      "Tunisia's flag has a white disc containing a red crescent and star.",
+      "expert"
+    ],
+    [
+      "Which country has a flag divided diagonally into black and yellow with a white star?",
+      [
+        "Uganda",
+        "Tanzania",
+        "Rwanda",
+        "Kenya"
+      ],
+      1,
+      "Tanzania's flag has a black diagonal band edged in yellow, with green and blue fields.",
+      "expert"
+    ],
+    [
+      "Which country's flag displays a blue cross on a white field?",
+      [
+        "Iceland",
+        "Norway",
+        "Finland",
+        "Sweden"
+      ],
+      2,
+      "Finland's flag has a blue Nordic cross on a white field.",
+      "expert"
+    ],
+    [
+      "Which country has a flag with five diagonal bands and a crescent and star?",
+      [
+        "Singapore",
+        "Malaysia",
+        "Turkey",
+        "Pakistan"
+      ],
+      1,
+      "Malaysia's flag has 14 red and white stripes and a blue canton with crescent and star.",
+      "expert"
+    ]
+  ],
+  "culture": [
+    [
+      "The traditional garment called a hanbok is associated with which culture?",
+      [
+        "Mongolian",
+        "Japanese",
+        "Korean",
+        "Vietnamese"
+      ],
+      2,
+      "Hanbok is traditional Korean clothing.",
+      "expert"
+    ],
+    [
+      "Nowruz marks the beginning of which calendar year in many cultures?",
+      [
+        "Hebrew New Year",
+        "Persian New Year",
+        "Lunar New Year",
+        "Islamic New Year"
+      ],
+      1,
+      "Nowruz is the Persian New Year celebrated at the spring equinox.",
+      "expert"
+    ],
+    [
+      "The Māori haka is most closely associated with which country?",
+      [
+        "Samoa",
+        "New Zealand",
+        "Australia",
+        "Fiji"
+      ],
+      1,
+      "Haka is a ceremonial performance associated with Māori culture in Aotearoa New Zealand.",
+      "expert"
+    ],
+    [
+      "Which festival of lights is widely celebrated in India and by Indian communities worldwide?",
+      [
+        "Pongal",
+        "Diwali",
+        "Onam",
+        "Holi"
+      ],
+      1,
+      "Diwali is commonly known as the festival of lights.",
+      "expert"
+    ],
+    [
+      "The traditional Japanese tea ceremony is known as what?",
+      [
+        "Ikebana",
+        "Shodo",
+        "Origami",
+        "Chanoyu"
+      ],
+      3,
+      "Chanoyu is the Japanese way of preparing and serving tea.",
+      "expert"
+    ],
+    [
+      "Which instrument is central to many traditional Scottish bagpipe performances?",
+      [
+        "Bodhrán",
+        "Great Highland bagpipe",
+        "Hurdy-gurdy",
+        "Uilleann pipes"
+      ],
+      1,
+      "The Great Highland bagpipe is strongly associated with Scottish music.",
+      "expert"
+    ],
+    [
+      "The Day of the Dead is especially associated with which country?",
+      [
+        "Peru",
+        "Chile",
+        "Mexico",
+        "Spain"
+      ],
+      2,
+      "Día de los Muertos is a Mexican tradition honouring deceased loved ones.",
+      "expert"
+    ],
+    [
+      "Which Ethiopian coffee ceremony tradition involves roasting beans during the gathering?",
+      [
+        "Chai",
+        "Kava",
+        "Mate",
+        "Buna"
+      ],
+      3,
+      "The Ethiopian buna ceremony includes roasting, grinding and brewing coffee.",
+      "expert"
+    ],
+    [
+      "The traditional Indonesian shadow-puppet theatre is called what?",
+      [
+        "Peking opera",
+        "Noh",
+        "Wayang kulit",
+        "Kabuki"
+      ],
+      2,
+      "Wayang kulit uses leather puppets and backlit screens.",
+      "expert"
+    ],
+    [
+      "Which West African storytelling tradition is often performed by a hereditary oral historian?",
+      [
+        "Griot tradition",
+        "Geisha tradition",
+        "Bardic circle",
+        "Sámi joik"
+      ],
+      0,
+      "Griots preserve and perform histories, genealogies and stories.",
+      "expert"
+    ],
+    [
+      "The celebration of Songkran is the traditional New Year festival of which country?",
+      [
+        "Thailand",
+        "Myanmar",
+        "Laos",
+        "Cambodia"
+      ],
+      0,
+      "Songkran is Thailand's traditional New Year celebration.",
+      "expert"
+    ],
+    [
+      "Which country is especially associated with the traditional dance called the tango?",
+      [
+        "Chile",
+        "Argentina",
+        "Uruguay",
+        "Brazil"
+      ],
+      1,
+      "Tango developed in the Río de la Plata region, especially Argentina and Uruguay.",
+      "expert"
+    ],
+    [
+      "A kente cloth is traditionally associated with which West African people?",
+      [
+        "Zulu and Xhosa peoples",
+        "Somali and Oromo peoples",
+        "Tuareg and Berber peoples",
+        "Akan and Ewe peoples"
+      ],
+      3,
+      "Kente weaving is associated especially with Akan and Ewe communities in Ghana and Togo.",
+      "expert"
+    ],
+    [
+      "Which cultural practice uses folded paper to create shapes and figures?",
+      [
+        "Calligraphy",
+        "Lacquerwork",
+        "Batik",
+        "Origami"
+      ],
+      3,
+      "Origami is the Japanese art of paper folding.",
+      "expert"
+    ],
+    [
+      "The Inti Raymi festival honours which Inca deity?",
+      [
+        "Inti, the Sun",
+        "Illapa, Thunder",
+        "Viracocha, Creator",
+        "Pachamama, Earth"
+      ],
+      0,
+      "Inti was the Inca sun deity celebrated during Inti Raymi.",
+      "expert"
+    ],
+    [
+      "Which country is the origin of the traditional martial art taekwondo?",
+      [
+        "China",
+        "Thailand",
+        "Japan",
+        "Korea"
+      ],
+      3,
+      "Taekwondo developed in Korea.",
+      "expert"
+    ],
+    [
+      "The Sami people are Indigenous to which broad region?",
+      [
+        "The Tibetan Plateau",
+        "Sápmi in northern Europe",
+        "The Balkans",
+        "The Caucasus"
+      ],
+      1,
+      "Sápmi spans northern parts of Norway, Sweden, Finland and Russia.",
+      "expert"
+    ],
+    [
+      "Which Caribbean celebration is famous for steelpan music and elaborate costumes?",
+      [
+        "Trinidad and Tobago Carnival",
+        "Spicemas",
+        "Junkanoo",
+        "Crop Over"
+      ],
+      0,
+      "Trinidad and Tobago Carnival is renowned for steelpan and masquerade.",
+      "expert"
+    ]
+  ],
+  "history": [
+    [
+      "Which empire built the road network known as the Qhapaq Ñan?",
+      [
+        "Aztec Empire",
+        "Maya city-states",
+        "Inca Empire",
+        "Mali Empire"
+      ],
+      2,
+      "The Inca built an extensive Andean road system called Qhapaq Ñan.",
+      "expert"
+    ],
+    [
+      "The ancient city of Carthage was located in what is now which country?",
+      [
+        "Algeria",
+        "Morocco",
+        "Tunisia",
+        "Libya"
+      ],
+      2,
+      "Carthage stood near modern Tunis in Tunisia.",
+      "expert"
+    ],
+    [
+      "Which West African empire was ruled by Mansa Musa in the 14th century?",
+      [
+        "Benin Empire",
+        "Mali Empire",
+        "Ghana Empire",
+        "Songhai Empire"
+      ],
+      1,
+      "Mansa Musa ruled the Mali Empire during its height.",
+      "expert"
+    ],
+    [
+      "Which ancient civilization developed cuneiform writing?",
+      [
+        "Etruscans",
+        "Phoenicians",
+        "Sumerians",
+        "Minoans"
+      ],
+      2,
+      "Cuneiform emerged in ancient Mesopotamia, especially Sumer.",
+      "expert"
+    ],
+    [
+      "The Rosetta Stone helped scholars decipher which writing system?",
+      [
+        "Linear B",
+        "Egyptian hieroglyphs",
+        "Sanskrit",
+        "Cuneiform"
+      ],
+      1,
+      "The Rosetta Stone's parallel inscriptions helped decode Egyptian hieroglyphs.",
+      "expert"
+    ],
+    [
+      "Which city was the capital of the Byzantine Empire?",
+      [
+        "Antioch",
+        "Alexandria",
+        "Constantinople",
+        "Athens"
+      ],
+      2,
+      "Constantinople was the capital of the Byzantine Empire.",
+      "expert"
+    ],
+    [
+      "The 1884–85 Berlin Conference primarily concerned the European partition of which continent?",
+      [
+        "Africa",
+        "Asia",
+        "South America",
+        "Oceania"
+      ],
+      0,
+      "European powers negotiated rules for colonial claims in Africa.",
+      "expert"
+    ],
+    [
+      "Which kingdom built the stone city of Great Zimbabwe?",
+      [
+        "Aksumite Empire",
+        "Mutapa Empire",
+        "Kingdom of Zimbabwe",
+        "Kingdom of Kongo"
+      ],
+      2,
+      "Great Zimbabwe was a major centre of the medieval Kingdom of Zimbabwe.",
+      "expert"
+    ],
+    [
+      "Which ruler is associated with the unification of much of Mongolia in the early 13th century?",
+      [
+        "Kublai Khan",
+        "Genghis Khan",
+        "Tamerlane",
+        "Attila"
+      ],
+      1,
+      "Genghis Khan united Mongol tribes and founded the Mongol Empire.",
+      "expert"
+    ],
+    [
+      "Which ancient Greek historian is often called the Father of History?",
+      [
+        "Xenophon",
+        "Plato",
+        "Thucydides",
+        "Herodotus"
+      ],
+      3,
+      "Herodotus wrote the Histories about the Greco-Persian Wars and other peoples.",
+      "expert"
+    ],
+    [
+      "The Meiji Restoration began in which country in 1868?",
+      [
+        "Japan",
+        "Korea",
+        "China",
+        "Thailand"
+      ],
+      0,
+      "The Meiji Restoration restored imperial rule and transformed Japan.",
+      "expert"
+    ],
+    [
+      "Which civilization constructed the city of Petra?",
+      [
+        "Phoenicians",
+        "Nabataeans",
+        "Hittites",
+        "Assyrians"
+      ],
+      1,
+      "Petra was the capital of the Nabataean kingdom.",
+      "expert"
+    ],
+    [
+      "Which 1215 document limited the power of the English king?",
+      [
+        "Bill of Rights",
+        "Domesday Book",
+        "Act of Union",
+        "Magna Carta"
+      ],
+      3,
+      "Magna Carta was sealed by King John in 1215.",
+      "expert"
+    ],
+    [
+      "Which empire used quipu, knotted cords, for record-keeping?",
+      [
+        "Ottoman Empire",
+        "Roman Empire",
+        "Mughal Empire",
+        "Inca Empire"
+      ],
+      3,
+      "The Inca used quipu to record information with knots and cords.",
+      "expert"
+    ],
+    [
+      "Which ancient trade route connected China with regions of Central Asia and beyond?",
+      [
+        "Amber Road",
+        "Royal Road",
+        "Silk Road",
+        "Incense Route"
+      ],
+      2,
+      "The Silk Road was a network of routes linking East Asia with other regions.",
+      "expert"
+    ],
+    [
+      "Which African kingdom was centred at Aksum in present-day Ethiopia and Eritrea?",
+      [
+        "Aksumite Empire",
+        "Ashanti Empire",
+        "Mali Empire",
+        "Zulu Kingdom"
+      ],
+      0,
+      "Aksum was a powerful ancient kingdom in the Horn of Africa.",
+      "expert"
+    ],
+    [
+      "Which city was the centre of the Minoan civilization?",
+      [
+        "Troy",
+        "Sparta",
+        "Knossos",
+        "Mycenae"
+      ],
+      2,
+      "Knossos on Crete was the largest Minoan palace centre.",
+      "expert"
+    ]
+  ],
+  "food": [
+    [
+      "Which grain is traditionally used to make Japanese mochi?",
+      [
+        "Basmati rice",
+        "Glutinous rice",
+        "Barley",
+        "Millet"
+      ],
+      1,
+      "Mochi is made from pounded glutinous rice.",
+      "expert"
+    ],
+    [
+      "In Ethiopian cuisine, what is injera primarily made from?",
+      [
+        "Teff flour",
+        "Sorghum flour",
+        "Cassava flour",
+        "Cornmeal"
+      ],
+      0,
+      "Injera is a fermented flatbread commonly made from teff.",
+      "expert"
+    ],
+    [
+      "Which cheese is traditionally used in Greek salad?",
+      [
+        "Halloumi",
+        "Ricotta",
+        "Gouda",
+        "Feta"
+      ],
+      3,
+      "Feta is the brined cheese commonly used in Greek salad.",
+      "expert"
+    ],
+    [
+      "What is the main ingredient in traditional hummus?",
+      [
+        "Lentils",
+        "Chickpeas",
+        "White beans",
+        "Broad beans"
+      ],
+      1,
+      "Hummus is a dip made mainly from chickpeas and tahini.",
+      "expert"
+    ],
+    [
+      "Which country is associated with the dish ceviche, traditionally made with citrus-marinated seafood?",
+      [
+        "Bolivia",
+        "Peru",
+        "Paraguay",
+        "Uruguay"
+      ],
+      1,
+      "Ceviche is a signature dish of Peru and other coastal Latin American cuisines.",
+      "expert"
+    ],
+    [
+      "What is the principal ingredient in Korean kimchi?",
+      [
+        "Seaweed",
+        "Tofu",
+        "Fermented vegetables, commonly napa cabbage",
+        "Rice noodles"
+      ],
+      2,
+      "Kimchi is made from salted and fermented vegetables, often napa cabbage.",
+      "expert"
+    ],
+    [
+      "Which spice gives saffron rice its distinctive golden colour?",
+      [
+        "Cumin",
+        "Paprika",
+        "Saffron",
+        "Turmeric"
+      ],
+      2,
+      "Saffron threads impart a golden-yellow colour and aroma.",
+      "expert"
+    ],
+    [
+      "Which country is the origin of the dish nasi lemak?",
+      [
+        "Thailand",
+        "Malaysia",
+        "Indonesia",
+        "Singapore"
+      ],
+      1,
+      "Nasi lemak is widely regarded as Malaysia's national dish.",
+      "expert"
+    ],
+    [
+      "What is the main starch in West African fufu?",
+      [
+        "Varies, commonly cassava or yam",
+        "Oats",
+        "Potato only",
+        "Wheat"
+      ],
+      0,
+      "Fufu can be prepared from cassava, yam, plantain or other starchy foods.",
+      "expert"
+    ],
+    [
+      "Which Italian rice variety is commonly used for risotto?",
+      [
+        "Arborio",
+        "Basmati",
+        "Wild rice",
+        "Jasmine"
+      ],
+      0,
+      "Arborio is a short-grain rice commonly used for creamy risotto.",
+      "expert"
+    ],
+    [
+      "What is the key ingredient in Japanese miso?",
+      [
+        "Fermented soybean paste",
+        "Coconut cream",
+        "Sesame oil",
+        "Rice vinegar"
+      ],
+      0,
+      "Miso is a fermented paste commonly made from soybeans and koji.",
+      "expert"
+    ],
+    [
+      "Which fruit is the main ingredient in traditional guacamole?",
+      [
+        "Plantain",
+        "Mango",
+        "Avocado",
+        "Papaya"
+      ],
+      2,
+      "Guacamole is an avocado-based dip originating in Mexico.",
+      "expert"
+    ],
+    [
+      "Which country is especially associated with the soup tom yum?",
+      [
+        "Vietnam",
+        "Myanmar",
+        "Thailand",
+        "Cambodia"
+      ],
+      2,
+      "Tom yum is a Thai hot-and-sour soup.",
+      "expert"
+    ],
+    [
+      "What is the main ingredient of the North African paste harissa?",
+      [
+        "Chilli peppers",
+        "Sesame seeds",
+        "Roasted aubergine",
+        "Fermented soybeans"
+      ],
+      0,
+      "Harissa is a spicy chilli paste common in North African cooking.",
+      "expert"
+    ],
+    [
+      "Which country is strongly associated with the pastry baklava?",
+      [
+        "Portugal",
+        "Ireland",
+        "Türkiye",
+        "Sweden"
+      ],
+      2,
+      "Baklava is a layered pastry associated with Ottoman and neighbouring cuisines.",
+      "expert"
+    ],
+    [
+      "What is the traditional base ingredient of polenta?",
+      [
+        "Potato starch",
+        "Rice flour",
+        "Wheat flour",
+        "Cornmeal"
+      ],
+      3,
+      "Polenta is made by cooking ground maize in liquid.",
+      "expert"
+    ],
+    [
+      "Which Japanese dish consists of buckwheat noodles?",
+      [
+        "Somen",
+        "Udon",
+        "Ramen",
+        "Soba"
+      ],
+      3,
+      "Soba noodles are made primarily from buckwheat flour.",
+      "expert"
+    ],
+    [
+      "Which country is associated with the dish feijoada?",
+      [
+        "Ecuador",
+        "Colombia",
+        "Chile",
+        "Brazil"
+      ],
+      3,
+      "Feijoada is a Brazilian bean-and-meat stew.",
+      "expert"
+    ]
+  ],
+  "wildlife": [
+    [
+      "Which mammal is the only egg-laying mammal among these choices?",
+      [
+        "Wombat",
+        "Kangaroo",
+        "Platypus",
+        "Koala"
+      ],
+      2,
+      "The platypus is a monotreme, a group of egg-laying mammals.",
+      "expert"
+    ],
+    [
+      "What is the largest living species of lizard?",
+      [
+        "Green iguana",
+        "Gila monster",
+        "Komodo dragon",
+        "Nile monitor"
+      ],
+      2,
+      "Komodo dragons are the largest living lizards.",
+      "expert"
+    ],
+    [
+      "Which bird is famous for making the longest annual migration, travelling from the Arctic to the Antarctic?",
+      [
+        "Arctic tern",
+        "Bar-tailed godwit",
+        "Wandering tattler",
+        "Albatross"
+      ],
+      0,
+      "Arctic terns migrate between the Arctic and Antarctic regions.",
+      "expert"
+    ],
+    [
+      "Which animal is a marsupial native to Tasmania and mainland Australia historically?",
+      [
+        "Fennec fox",
+        "Tasmanian devil",
+        "Pangolin",
+        "Meerkat"
+      ],
+      1,
+      "The Tasmanian devil is a carnivorous marsupial native to Tasmania.",
+      "expert"
+    ],
+    [
+      "Which marine mammal has the thickest blubber among these options and lives in Arctic waters?",
+      [
+        "Bowhead whale",
+        "Manatee",
+        "Sea otter",
+        "Dugong"
+      ],
+      0,
+      "Bowhead whales have substantial blubber adaptations for Arctic seas.",
+      "expert"
+    ],
+    [
+      "Which animal is the largest living member of the deer family?",
+      [
+        "Reindeer",
+        "Moose",
+        "Red deer",
+        "Elk (wapiti)"
+      ],
+      1,
+      "The moose is the largest living deer species.",
+      "expert"
+    ],
+    [
+      "Which African antelope is known for its long, spiral horns and inhabits woodland and savanna?",
+      [
+        "Gerenuk",
+        "Greater kudu",
+        "Impala",
+        "Springbok"
+      ],
+      1,
+      "Male greater kudus have long spiral horns.",
+      "expert"
+    ],
+    [
+      "Which fish is famous for its ability to inflate its body as a defence?",
+      [
+        "Pufferfish",
+        "Swordfish",
+        "Manta ray",
+        "Sailfish"
+      ],
+      0,
+      "Pufferfish inflate by taking in water or air when threatened.",
+      "expert"
+    ],
+    [
+      "Which primate is native to Madagascar?",
+      [
+        "Lemur",
+        "Macaque",
+        "Gibbon",
+        "Mandrill"
+      ],
+      0,
+      "Lemurs are primates found naturally only in Madagascar.",
+      "expert"
+    ],
+    [
+      "Which animal uses echolocation and is the largest toothed whale?",
+      [
+        "Sperm whale",
+        "Fin whale",
+        "Blue whale",
+        "Humpback whale"
+      ],
+      0,
+      "The sperm whale is the largest toothed whale and uses echolocation.",
+      "expert"
+    ],
+    [
+      "Which bird has the largest wingspan of any living bird?",
+      [
+        "Dalmatian pelican",
+        "Wandering albatross",
+        "Marabou stork",
+        "Andean condor"
+      ],
+      1,
+      "The wandering albatross has the greatest wingspan among living birds.",
+      "expert"
+    ],
+    [
+      "Which mammal is known for using stones to open shellfish?",
+      [
+        "Walrus",
+        "Polar bear",
+        "Sea otter",
+        "Dolphin"
+      ],
+      2,
+      "Sea otters use tools such as stones to crack open shellfish.",
+      "expert"
+    ],
+    [
+      "Which animal is the world's largest amphibian?",
+      [
+        "Hellbender",
+        "Goliath frog",
+        "Cane toad",
+        "Chinese giant salamander"
+      ],
+      3,
+      "The Chinese giant salamander is the largest amphibian species.",
+      "expert"
+    ],
+    [
+      "Which big cat is native to the Americas and is known as a powerful swimmer?",
+      [
+        "Cheetah",
+        "Snow leopard",
+        "Leopard",
+        "Jaguar"
+      ],
+      3,
+      "Jaguars range across the Americas and are strong swimmers.",
+      "expert"
+    ],
+    [
+      "What is the name of the seasonal movement of wildebeest across the Serengeti ecosystem?",
+      [
+        "Great Migration",
+        "Green March",
+        "Desert Crossing",
+        "Savanna Drift"
+      ],
+      0,
+      "The Great Migration involves vast herds moving between Tanzania and Kenya.",
+      "expert"
+    ],
+    [
+      "Which insect produces silk commercially from its cocoon?",
+      [
+        "Dragonfly",
+        "Monarch butterfly",
+        "Honeybee",
+        "Silkworm moth larva"
+      ],
+      3,
+      "The domesticated silkworm larva spins the silk cocoon.",
+      "expert"
+    ],
+    [
+      "Which animal is a monotreme native to Australia and New Guinea, with spines and a long snout?",
+      [
+        "Aardvark",
+        "Porcupine",
+        "Armadillo",
+        "Echidna"
+      ],
+      3,
+      "Echidnas are egg-laying monotremes.",
+      "expert"
+    ],
+    [
+      "Which whale species is known for complex songs that can travel long distances underwater?",
+      [
+        "Narwhal",
+        "Humpback whale",
+        "Gray whale",
+        "Beluga whale"
+      ],
+      1,
+      "Humpback whales produce elaborate songs, especially during breeding seasons.",
+      "expert"
+    ]
+  ],
+  "landmarks": [
+    [
+      "Which ancient monument stands on the Giza Plateau beside Cairo?",
+      [
+        "Philae Temple",
+        "Abu Simbel",
+        "Great Pyramid of Giza",
+        "Temple of Karnak"
+      ],
+      2,
+      "The Great Pyramid is part of the Giza pyramid complex.",
+      "expert"
+    ],
+    [
+      "In which city is the Alhambra palace complex?",
+      [
+        "Seville",
+        "Córdoba",
+        "Toledo",
+        "Granada"
+      ],
+      3,
+      "The Alhambra is a historic palace and fortress in Granada, Spain.",
+      "expert"
+    ],
+    [
+      "Which Cambodian temple complex appears on the national flag?",
+      [
+        "Angkor Wat",
+        "Preah Vihear",
+        "Bayon",
+        "Ta Prohm"
+      ],
+      0,
+      "Angkor Wat is depicted on Cambodia's national flag.",
+      "expert"
+    ],
+    [
+      "Which architect designed the Sagrada Família's famous ongoing basilica project?",
+      [
+        "Le Corbusier",
+        "Antoni Gaudí",
+        "Santiago Calatrava",
+        "Frank Lloyd Wright"
+      ],
+      1,
+      "Antoni Gaudí designed the iconic basilica in Barcelona.",
+      "expert"
+    ],
+    [
+      "Which historic city in Jordan is famous for rock-cut architecture and the Treasury?",
+      [
+        "Madaba",
+        "Jerash",
+        "Aqaba",
+        "Petra"
+      ],
+      3,
+      "Petra is renowned for its buildings carved into rose-coloured rock.",
+      "expert"
+    ],
+    [
+      "Which monument in India was built by Shah Jahan as a mausoleum for Mumtaz Mahal?",
+      [
+        "Taj Mahal",
+        "Humayun's Tomb",
+        "Qutub Minar",
+        "Charminar"
+      ],
+      0,
+      "The Taj Mahal was commissioned by Mughal emperor Shah Jahan.",
+      "expert"
+    ],
+    [
+      "Which ancient site in Greece was dedicated to Athena and includes the Parthenon?",
+      [
+        "Acropolis of Athens",
+        "Knossos",
+        "Olympia",
+        "Delphi"
+      ],
+      0,
+      "The Acropolis is the hilltop complex above Athens.",
+      "expert"
+    ],
+    [
+      "Which landmark in Mali is a famous example of Sudano-Sahelian earthen architecture?",
+      [
+        "Timbuktu's Sankore Mosque",
+        "Great Mosque of Djenné",
+        "Larabanga Mosque",
+        "Agadez Mosque"
+      ],
+      1,
+      "The Great Mosque of Djenné is a major earthen-brick structure.",
+      "expert"
+    ],
+    [
+      "Which fortress overlooks the city of Salzburg in Austria?",
+      [
+        "Hohensalzburg Fortress",
+        "Prague Castle",
+        "Wartburg Castle",
+        "Edinburgh Castle"
+      ],
+      0,
+      "Hohensalzburg Fortress sits above Salzburg.",
+      "expert"
+    ],
+    [
+      "Which Japanese landmark is a historic wooden temple in Nara founded in the 8th century?",
+      [
+        "Sensō-ji",
+        "Kiyomizu-dera",
+        "Kinkaku-ji",
+        "Tōdai-ji"
+      ],
+      3,
+      "Tōdai-ji houses a monumental bronze Buddha in Nara.",
+      "expert"
+    ],
+    [
+      "Which structure in Istanbul was originally built as a Byzantine cathedral in the 6th century?",
+      [
+        "Hagia Sophia",
+        "Blue Mosque",
+        "Süleymaniye Mosque",
+        "Topkapı Palace"
+      ],
+      0,
+      "Hagia Sophia was completed under Emperor Justinian in 537.",
+      "expert"
+    ],
+    [
+      "Which ancient observatory in Jaipur is known for its monumental astronomical instruments?",
+      [
+        "City Palace",
+        "Hawa Mahal",
+        "Amber Fort",
+        "Jantar Mantar"
+      ],
+      3,
+      "Jaipur's Jantar Mantar was built for astronomical observations.",
+      "expert"
+    ],
+    [
+      "Which landmark is a giant stone statue complex on Easter Island?",
+      [
+        "Buddhas of Bamiyan",
+        "Terracotta Army",
+        "Olmec heads",
+        "Moai"
+      ],
+      3,
+      "The Rapa Nui people created the moai statues.",
+      "expert"
+    ],
+    [
+      "Which Portuguese landmark in Lisbon commemorates the Age of Discoveries?",
+      [
+        "Belém Tower",
+        "São Jorge Castle",
+        "Jerónimos Monastery",
+        "Monument to the Discoveries"
+      ],
+      3,
+      "The Padrão dos Descobrimentos celebrates Portuguese maritime exploration.",
+      "expert"
+    ],
+    [
+      "Which ancient city in Uzbekistan is famed for Registan Square?",
+      [
+        "Samarkand",
+        "Tashkent",
+        "Bukhara",
+        "Khiva"
+      ],
+      0,
+      "Registan Square is a celebrated architectural ensemble in Samarkand.",
+      "expert"
+    ],
+    [
+      "Which landmark in Australia is a large sandstone monolith sacred to the Anangu people?",
+      [
+        "Wave Rock",
+        "Mount Kosciuszko",
+        "Kata Tjuta",
+        "Uluru"
+      ],
+      3,
+      "Uluru is a sacred place to the Anangu traditional owners.",
+      "expert"
+    ],
+    [
+      "Which site in Cambodia contains the Bayon temple with many large stone faces?",
+      [
+        "Beng Mealea",
+        "Angkor Thom",
+        "Banteay Srei",
+        "Preah Khan"
+      ],
+      1,
+      "Bayon is the central temple of Angkor Thom.",
+      "expert"
+    ],
+    [
+      "Which famous bridge connects San Francisco to Marin County?",
+      [
+        "Tacoma Narrows Bridge",
+        "Golden Gate Bridge",
+        "Brooklyn Bridge",
+        "Bay Bridge"
+      ],
+      1,
+      "The Golden Gate Bridge crosses the Golden Gate strait.",
+      "expert"
+    ]
+  ],
+  "languages": [
+    [
+      "Which language family includes Finnish, Estonian and Hungarian?",
+      [
+        "Germanic",
+        "Romance",
+        "Slavic",
+        "Uralic"
+      ],
+      3,
+      "Finnish, Estonian and Hungarian belong to the Uralic language family.",
+      "expert"
+    ],
+    [
+      "Which writing system is used for modern standard Amharic?",
+      [
+        "Cyrillic",
+        "Arabic script",
+        "Devanagari",
+        "Ge'ez script"
+      ],
+      3,
+      "Amharic is written using the Ethiopic or Ge'ez script.",
+      "expert"
+    ],
+    [
+      "Which language is the primary official language of Mozambique?",
+      [
+        "French",
+        "Portuguese",
+        "Swahili",
+        "Spanish"
+      ],
+      1,
+      "Portuguese is Mozambique's official language.",
+      "expert"
+    ],
+    [
+      "Basque is a language isolate spoken mainly in which region?",
+      [
+        "Basque Country",
+        "Catalonia",
+        "Sardinia",
+        "Brittany"
+      ],
+      0,
+      "Basque is spoken around the western Pyrenees and has no proven close relatives.",
+      "expert"
+    ],
+    [
+      "Which language uses the Hangul writing system?",
+      [
+        "Mongolian",
+        "Japanese",
+        "Korean",
+        "Thai"
+      ],
+      2,
+      "Hangul is the alphabet used to write Korean.",
+      "expert"
+    ],
+    [
+      "Which language is widely spoken in Tanzania and is a major lingua franca in East Africa?",
+      [
+        "Swahili",
+        "Shona",
+        "Somali",
+        "Amharic"
+      ],
+      0,
+      "Swahili is widely used across Tanzania and neighbouring countries.",
+      "expert"
+    ],
+    [
+      "Which language family does Māori belong to?",
+      [
+        "Bantu",
+        "Dravidian",
+        "Polynesian",
+        "Celtic"
+      ],
+      2,
+      "Māori is an Eastern Polynesian language.",
+      "expert"
+    ],
+    [
+      "Which language is written from right to left and uses the Perso-Arabic script in Iran?",
+      [
+        "Greek",
+        "Georgian",
+        "Armenian",
+        "Persian (Farsi)"
+      ],
+      3,
+      "Modern Persian is written using a modified Arabic script.",
+      "expert"
+    ],
+    [
+      "Which ancient language is the source of many scientific and medical terms in Europe?",
+      [
+        "Old Norse",
+        "Basque",
+        "Gaelic",
+        "Greek"
+      ],
+      3,
+      "Greek roots are common in scientific and medical vocabulary.",
+      "expert"
+    ],
+    [
+      "Which language is an official language of Paraguay alongside Spanish?",
+      [
+        "Mapudungun",
+        "Guaraní",
+        "Quechua",
+        "Aymara"
+      ],
+      1,
+      "Guaraní has official status in Paraguay with Spanish.",
+      "expert"
+    ],
+    [
+      "Which language is the most widely spoken Indigenous language in the Americas by number of speakers?",
+      [
+        "Guaraní",
+        "Quechua",
+        "Mapudungun",
+        "Navajo"
+      ],
+      1,
+      "Quechua language varieties have millions of speakers in the Andes.",
+      "expert"
+    ],
+    [
+      "Which language family includes Zulu, Xhosa and Swahili?",
+      [
+        "Niger-Congo",
+        "Indo-European",
+        "Afroasiatic",
+        "Uralic"
+      ],
+      0,
+      "These languages belong to the large Niger-Congo family.",
+      "expert"
+    ],
+    [
+      "Which language is primarily spoken in the Faroe Islands?",
+      [
+        "Danish",
+        "Norwegian",
+        "Faroese",
+        "Icelandic"
+      ],
+      2,
+      "Faroese is the North Germanic language of the Faroe Islands.",
+      "expert"
+    ],
+    [
+      "Which language uses the Devanagari script and is an official language of Nepal?",
+      [
+        "Dzongkha",
+        "Sinhala",
+        "Burmese",
+        "Nepali"
+      ],
+      3,
+      "Nepali is written in Devanagari.",
+      "expert"
+    ],
+    [
+      "Which language is traditionally written using the Thaana script?",
+      [
+        "Bengali",
+        "Dhivehi",
+        "Tamil",
+        "Malay"
+      ],
+      1,
+      "Dhivehi, the language of the Maldives, uses Thaana.",
+      "expert"
+    ],
+    [
+      "Which language is a major language of Ethiopia and belongs to the Semitic branch?",
+      [
+        "Afar",
+        "Amharic",
+        "Oromo",
+        "Somali"
+      ],
+      1,
+      "Amharic is a Semitic language and a working language of Ethiopia.",
+      "expert"
+    ],
+    [
+      "Which language is the main national language of Madagascar and belongs to the Austronesian family?",
+      [
+        "Swahili",
+        "Malagasy",
+        "Arabic",
+        "French"
+      ],
+      1,
+      "Malagasy is an Austronesian language with roots in Southeast Asia.",
+      "expert"
+    ],
+    [
+      "Which language is spoken by the majority of people in Iceland?",
+      [
+        "Norwegian",
+        "Faroese",
+        "Danish",
+        "Icelandic"
+      ],
+      3,
+      "Icelandic is the national language of Iceland.",
+      "expert"
+    ]
+  ],
+  "sports": [
+    [
+      "Which country won the first men's FIFA World Cup in 1930?",
+      [
+        "Uruguay",
+        "Italy",
+        "Argentina",
+        "Brazil"
+      ],
+      0,
+      "Uruguay hosted and won the inaugural tournament in 1930.",
+      "expert"
+    ],
+    [
+      "In which sport is the Davis Cup contested?",
+      [
+        "Tennis",
+        "Squash",
+        "Golf",
+        "Badminton"
+      ],
+      0,
+      "The Davis Cup is an international men's team tennis competition.",
+      "expert"
+    ],
+    [
+      "Which country is associated with the origin of modern sumo wrestling?",
+      [
+        "Mongolia",
+        "South Korea",
+        "China",
+        "Japan"
+      ],
+      3,
+      "Sumo developed in Japan and is its national sport.",
+      "expert"
+    ],
+    [
+      "How many players from one team are on court in a standard volleyball match?",
+      [
+        "Seven",
+        "Six",
+        "Five",
+        "Eight"
+      ],
+      1,
+      "Indoor volleyball teams have six players on court.",
+      "expert"
+    ],
+    [
+      "Which athletics event combines ten track and field disciplines?",
+      [
+        "Pentathlon",
+        "Triathlon",
+        "Decathlon",
+        "Heptathlon"
+      ],
+      2,
+      "The decathlon consists of ten events over two days.",
+      "expert"
+    ],
+    [
+      "The Thomas Cup is an international team championship in which sport?",
+      [
+        "Tennis",
+        "Table tennis",
+        "Squash",
+        "Badminton"
+      ],
+      3,
+      "The Thomas Cup is the men's world team badminton championship.",
+      "expert"
+    ],
+    [
+      "Which country hosted the first modern Olympic Games in 1896?",
+      [
+        "Greece",
+        "United Kingdom",
+        "France",
+        "Italy"
+      ],
+      0,
+      "The first modern Olympics were held in Athens, Greece.",
+      "expert"
+    ],
+    [
+      "In cricket, what is the term for a bowler taking three wickets in three consecutive deliveries?",
+      [
+        "Hat-trick",
+        "Yorker",
+        "Googly",
+        "Maiden"
+      ],
+      0,
+      "A hat-trick is three wickets in three successive balls.",
+      "expert"
+    ],
+    [
+      "Which country is the birthplace of the sport capoeira?",
+      [
+        "Cuba",
+        "Angola",
+        "Portugal",
+        "Brazil"
+      ],
+      3,
+      "Capoeira developed in Brazil, shaped by African cultural traditions.",
+      "expert"
+    ],
+    [
+      "Which sport uses the terms ippon, waza-ari and shido?",
+      [
+        "Judo",
+        "Fencing",
+        "Karate",
+        "Taekwondo"
+      ],
+      0,
+      "These are scoring and penalty terms in judo.",
+      "expert"
+    ],
+    [
+      "Which nation has won the most men's Rugby World Cup titles as of 2023?",
+      [
+        "Australia",
+        "New Zealand",
+        "England",
+        "South Africa"
+      ],
+      3,
+      "South Africa won the 1995, 2007, 2019 and 2023 tournaments.",
+      "expert"
+    ],
+    [
+      "Which sport features the event known as the Grand National?",
+      [
+        "Cycling",
+        "Horse racing",
+        "Sailing",
+        "Rowing"
+      ],
+      1,
+      "The Grand National is a famous British steeplechase horse race.",
+      "expert"
+    ],
+    [
+      "Which country is home to the ancient martial art lethwei?",
+      [
+        "Myanmar",
+        "Laos",
+        "Cambodia",
+        "Thailand"
+      ],
+      0,
+      "Lethwei is a traditional Burmese bare-knuckle combat sport.",
+      "expert"
+    ],
+    [
+      "In basketball, how many points is a successful free throw worth?",
+      [
+        "Two",
+        "Four",
+        "One",
+        "Three"
+      ],
+      2,
+      "A free throw scores one point.",
+      "expert"
+    ],
+    [
+      "Which country invented table tennis as an indoor parlour game in the late 19th century?",
+      [
+        "United States",
+        "England",
+        "China",
+        "Japan"
+      ],
+      1,
+      "Table tennis developed in Victorian England.",
+      "expert"
+    ],
+    [
+      "Which sport awards the Claret Jug to its champion?",
+      [
+        "Polo",
+        "Cricket",
+        "Tennis",
+        "Golf"
+      ],
+      3,
+      "The Claret Jug is awarded to the winner of The Open Championship.",
+      "expert"
+    ],
+    [
+      "Which country is associated with the origin of the sport sepak takraw?",
+      [
+        "Canada",
+        "Brazil",
+        "Egypt",
+        "Southeast Asia, especially Malaysia and Thailand"
+      ],
+      3,
+      "Sepak takraw developed in Southeast Asia and is especially popular in Malaysia and Thailand.",
+      "expert"
+    ],
+    [
+      "Which sport is contested in the annual America's Cup?",
+      [
+        "Rowing",
+        "Surfing",
+        "Canoeing",
+        "Sailing"
+      ],
+      3,
+      "The America's Cup is a prestigious yacht sailing competition.",
+      "expert"
+    ]
+  ],
+  "currencies": [
+    [
+      "What is the official currency of Botswana?",
+      [
+        "Pula",
+        "Kwacha",
+        "Rand",
+        "Metical"
+      ],
+      0,
+      "Botswana's currency is the pula.",
+      "expert"
+    ],
+    [
+      "Which currency is used in Vietnam?",
+      [
+        "Riel",
+        "Baht",
+        "Kip",
+        "Dong"
+      ],
+      3,
+      "The Vietnamese đồng is the national currency.",
+      "expert"
+    ],
+    [
+      "What is the currency of Hungary?",
+      [
+        "Forint",
+        "Zloty",
+        "Kuna",
+        "Leu"
+      ],
+      0,
+      "Hungary uses the forint.",
+      "expert"
+    ],
+    [
+      "Which currency is used in Morocco?",
+      [
+        "Pound",
+        "Rial",
+        "Dinar",
+        "Dirham"
+      ],
+      3,
+      "Morocco's currency is the dirham.",
+      "expert"
+    ],
+    [
+      "What is the official currency of Iceland?",
+      [
+        "Icelandic króna",
+        "Euro",
+        "Norwegian krone",
+        "Danish krone"
+      ],
+      0,
+      "Iceland uses the Icelandic króna.",
+      "expert"
+    ],
+    [
+      "Which currency is used in Mongolia?",
+      [
+        "Ruble",
+        "Yuan",
+        "Tögrög (tugrik)",
+        "Som"
+      ],
+      2,
+      "Mongolia's currency is the tögrög.",
+      "expert"
+    ],
+    [
+      "What is the currency of Zambia?",
+      [
+        "Shilling",
+        "Zambian kwacha",
+        "Malawian kwacha",
+        "Pula"
+      ],
+      1,
+      "Zambia uses the Zambian kwacha.",
+      "expert"
+    ],
+    [
+      "Which currency is used in South Korea?",
+      [
+        "Yuan",
+        "Yen",
+        "Won",
+        "Ringgit"
+      ],
+      2,
+      "South Korea's currency is the won.",
+      "expert"
+    ],
+    [
+      "What is the currency of the Czech Republic?",
+      [
+        "Zloty",
+        "Forint",
+        "Euro",
+        "Czech koruna"
+      ],
+      3,
+      "The Czech Republic uses the koruna, not the euro.",
+      "expert"
+    ],
+    [
+      "Which currency is used in Paraguay?",
+      [
+        "Sol",
+        "Peso",
+        "Real",
+        "Guaraní"
+      ],
+      3,
+      "Paraguay's currency is the guaraní.",
+      "expert"
+    ],
+    [
+      "What is the official currency of Georgia?",
+      [
+        "Manat",
+        "Lari",
+        "Dram",
+        "Leu"
+      ],
+      1,
+      "Georgia uses the lari.",
+      "expert"
+    ],
+    [
+      "Which currency is used in Nepal?",
+      [
+        "Rupee of India",
+        "Nepalese rupee",
+        "Taka",
+        "Rufiyaa"
+      ],
+      1,
+      "Nepal's currency is the Nepalese rupee.",
+      "expert"
+    ],
+    [
+      "What is the currency of Kazakhstan?",
+      [
+        "Tenge",
+        "Som",
+        "Ruble",
+        "Manat"
+      ],
+      0,
+      "Kazakhstan uses the tenge.",
+      "expert"
+    ],
+    [
+      "Which currency is used in Ethiopia?",
+      [
+        "Dinar",
+        "Birr",
+        "Shilling",
+        "Nakfa"
+      ],
+      1,
+      "Ethiopia's currency is the birr.",
+      "expert"
+    ],
+    [
+      "What is the currency of Serbia?",
+      [
+        "Kuna",
+        "Serbian dinar",
+        "Euro",
+        "Lev"
+      ],
+      1,
+      "Serbia uses the Serbian dinar.",
+      "expert"
+    ],
+    [
+      "Which currency is used in Cambodia?",
+      [
+        "Riel",
+        "Baht",
+        "Kip",
+        "Dong"
+      ],
+      0,
+      "Cambodia's official currency is the riel, though US dollars also circulate.",
+      "expert"
+    ],
+    [
+      "What is the currency of Fiji?",
+      [
+        "Fijian dollar",
+        "Paʻanga",
+        "Australian dollar",
+        "Tala"
+      ],
+      0,
+      "Fiji uses the Fijian dollar.",
+      "expert"
+    ],
+    [
+      "Which currency is used in Uzbekistan?",
+      [
+        "Ruble",
+        "Tenge",
+        "Som",
+        "Manat"
+      ],
+      2,
+      "Uzbekistan's currency is the soʻm.",
+      "expert"
+    ]
+  ],
+  "continents": [
+    [
+      "Which continent contains the world's largest hot desert, the Sahara?",
+      [
+        "Africa",
+        "Australia",
+        "South America",
+        "Asia"
+      ],
+      0,
+      "The Sahara stretches across northern Africa.",
+      "expert"
+    ],
+    [
+      "Which continent has the greatest number of sovereign countries?",
+      [
+        "Europe",
+        "Asia",
+        "South America",
+        "Africa"
+      ],
+      3,
+      "Africa has 54 widely recognised sovereign states.",
+      "expert"
+    ],
+    [
+      "Which continent is crossed by both the Equator and the Tropic of Capricorn?",
+      [
+        "North America",
+        "Antarctica",
+        "South America",
+        "Europe"
+      ],
+      2,
+      "Both lines cross South America.",
+      "expert"
+    ],
+    [
+      "Which continent contains the world's largest tropical rainforest?",
+      [
+        "South America",
+        "Africa",
+        "North America",
+        "Asia"
+      ],
+      0,
+      "The Amazon rainforest is primarily in South America.",
+      "expert"
+    ],
+    [
+      "Which continent has no permanent native human population?",
+      [
+        "South America",
+        "Australia",
+        "Antarctica",
+        "Europe"
+      ],
+      2,
+      "Antarctica has research stations but no permanent native population.",
+      "expert"
+    ],
+    [
+      "Which continent includes the countries of Suriname and Guyana?",
+      [
+        "South America",
+        "Europe",
+        "Africa",
+        "Asia"
+      ],
+      0,
+      "Both countries are on the northern coast of South America.",
+      "expert"
+    ],
+    [
+      "Which continent is home to the Atlas Mountains?",
+      [
+        "Asia",
+        "Africa",
+        "North America",
+        "Europe"
+      ],
+      1,
+      "The Atlas Mountains span Morocco, Algeria and Tunisia.",
+      "expert"
+    ],
+    [
+      "Which continent contains the Great Dividing Range?",
+      [
+        "Europe",
+        "Africa",
+        "Australia",
+        "Asia"
+      ],
+      2,
+      "The Great Dividing Range runs along eastern Australia.",
+      "expert"
+    ],
+    [
+      "Which continent includes the region known as Patagonia?",
+      [
+        "North America",
+        "South America",
+        "Africa",
+        "Europe"
+      ],
+      1,
+      "Patagonia lies in southern Argentina and Chile.",
+      "expert"
+    ],
+    [
+      "Which continent contains the Altai Mountains across several countries?",
+      [
+        "Europe",
+        "Asia",
+        "North America",
+        "Africa"
+      ],
+      1,
+      "The Altai range spans parts of Russia, China, Mongolia and Kazakhstan.",
+      "expert"
+    ],
+    [
+      "Which continent is the only one with land in all four hemispheres?",
+      [
+        "Asia",
+        "Europe",
+        "Africa",
+        "South America"
+      ],
+      2,
+      "Africa is crossed by both the Equator and Prime Meridian.",
+      "expert"
+    ],
+    [
+      "Which continent includes the Scandinavian Peninsula?",
+      [
+        "Africa",
+        "North America",
+        "Europe",
+        "Asia"
+      ],
+      2,
+      "Norway and Sweden occupy most of the Scandinavian Peninsula.",
+      "expert"
+    ],
+    [
+      "Which continent contains the country of Papua New Guinea?",
+      [
+        "Africa",
+        "South America",
+        "Asia",
+        "Oceania"
+      ],
+      3,
+      "Papua New Guinea is part of the region of Oceania.",
+      "expert"
+    ],
+    [
+      "Which continent is home to the Danakil Depression?",
+      [
+        "Australia",
+        "Asia",
+        "Africa",
+        "Europe"
+      ],
+      2,
+      "The Danakil Depression is in the Horn of Africa.",
+      "expert"
+    ],
+    [
+      "Which continent includes the Yucatán Peninsula?",
+      [
+        "South America",
+        "North America",
+        "Europe",
+        "Africa"
+      ],
+      1,
+      "The Yucatán Peninsula is in southeastern Mexico and Central America.",
+      "expert"
+    ],
+    [
+      "Which continent contains the Gobi Desert?",
+      [
+        "Asia",
+        "Africa",
+        "Europe",
+        "Australia"
+      ],
+      0,
+      "The Gobi spans northern China and southern Mongolia.",
+      "expert"
+    ],
+    [
+      "Which continent includes the island nation of Madagascar?",
+      [
+        "Asia",
+        "Oceania",
+        "Europe",
+        "Africa"
+      ],
+      3,
+      "Madagascar lies off the southeastern coast of Africa.",
+      "expert"
+    ],
+    [
+      "Which continent contains the Carpathian Mountains?",
+      [
+        "Africa",
+        "Europe",
+        "North America",
+        "Asia"
+      ],
+      1,
+      "The Carpathians arc across Central and Eastern Europe.",
+      "expert"
+    ]
+  ]
+};
+for (const topic of ['geography','capitals','flags','culture','history','food','wildlife','landmarks','languages','sports','currencies','continents']) expertQuestionBank[topic].pop();
+for (const topic of ['geography','capitals','flags']) expertQuestionBank[topic].pop();
+for (const [topic, items] of Object.entries(expertQuestionBank)) banks[topic].push(...items);
+
 function buildBanks(){
   banks.mixed=Object.values(banks).filter(v=>Array.isArray(v)).flat().map(x=>[x[0],x[1],x[2],x[3],x[4]]);
 }
@@ -339,12 +4420,25 @@ const badgeDefs=[
 {id:'globe',icon:'🌍',name:'Global Mind',desc:'Try 6 different topics.',ok:p=>Object.keys(p.topicStats).length>=6},
 {id:'master',icon:'🏆',name:'WorldWise Master',desc:'Earn 1,000 XP.',ok:p=>p.xp>=1000}
 ];
+// 220 additional tiered achievements: 55 milestones across four progress tracks.
+const extraBadgeDefs=[];
+const achievementTracks=[
+ {key:'xp',label:'XP Collector',icon:'✨',unit:'XP',values:[150,250,500,750,1000,1500,2000,3000,4000,5000,6500,8000,10000,12500,15000,20000,25000,30000,40000,50000,60000,75000,90000,100000,125000,150000,175000,200000,250000,300000,350000,400000,450000,500000,600000,700000,800000,900000,1000000,1100000,1200000,1300000,1400000,1500000,1600000,1700000,1800000,1900000,2000000,2250000,2500000,2750000,3000000,3500000,4000000]},
+ {key:'answered',label:'Question Adventurer',icon:'🧠',unit:'answers',values:[10,20,30,40,50,75,100,125,150,200,250,300,400,500,600,700,800,900,1000,1250,1500,1750,2000,2500,3000,3500,4000,4500,5000,6000,7000,8000,9000,10000,12000,14000,16000,18000,20000,22500,25000,27500,30000,35000,40000,45000,50000,60000,70000,80000,90000,100000,125000,150000,200000]},
+ {key:'quizzes',label:'Quiz Champion',icon:'🏅',unit:'quizzes',values:[2,3,5,7,10,15,20,25,30,40,50,60,75,100,125,150,175,200,250,300,350,400,450,500,600,700,800,900,1000,1250,1500,1750,2000,2250,2500,2750,3000,3500,4000,4500,5000,5500,6000,6500,7000,7500,8000,8500,9000,9500,10000,11000,12000,13000,15000]},
+ {key:'streak',label:'Consistency Star',icon:'🔥',unit:'day streak',values:[2,3,4,5,6,7,8,9,10,12,14,16,18,20,22,24,26,28,30,35,40,45,50,55,60,65,70,75,80,85,90,100,110,120,130,140,150,160,170,180,190,200,210,220,230,240,250,260,270,280,300,320,340,365,400,500]}
+];
+achievementTracks.forEach(track=>track.values.forEach((value,i)=>extraBadgeDefs.push({id:`${track.key}_${i+1}`,icon:track.icon,name:`${track.label} ${i+1}`,desc:`Reach ${value.toLocaleString()} ${track.unit}.`,ok:p=>(p[track.key]||0)>=value}))); 
+badgeDefs.push(...extraBadgeDefs);
 
-const defaultProfile=()=>({name:'Explorer',email:'',xp:0,answered:0,correct:0,quizzes:0,perfectRounds:0,streak:0,lastDay:'',dailyDone:'',topicStats:{},badges:[]});
+const defaultProfile=()=>({name:'Explorer',username:'Explorer',avatar:'🌍',email:'',xp:0,tokens:0,answered:0,correct:0,quizzes:0,perfectRounds:0,streak:0,lastDay:'',dailyDone:'',topicStats:{},badges:[]});
 let profile=loadProfile();
 let currentUser=null;
 let authReady=false;
 let state={category:'mixed',questions:[],index:0,score:0,correct:0,answered:false,daily:false};
+let answerTimer=null,secondsLeft=20,audioCtx=null,musicOn=false,musicLoop=null;
+const avatarChoices=['🌍','🦁','🐼','🦊','🐯','🐬','🦉','🐉','🚀','🧭','⭐','🎮'];
+const palettes={ocean:['#07111f','#0d1b2d','#54d6c8','#7c6cff'],sunset:['#211329','#35203e','#ff9f68','#f06c9b'],forest:['#0b1c18','#123329','#74d69a','#d5c66b'],royal:['#15102b','#241b49','#b49cff','#f0a6ff'],ice:['#0c1b2a','#15364a','#7bdcff','#8b9dff'],berry:['#24101e','#3b1a32','#ff7ac8','#a98cff']};
 
 function localProfileKey(){return currentUser?'worldwise_profile_'+currentUser.id:'worldwise_profile'}
 function loadProfile(){try{return JSON.parse(localStorage.getItem('worldwise_profile'))||defaultProfile()}catch{return defaultProfile()}}
@@ -390,13 +4484,17 @@ function updateAuthNav(){
   b.onclick=currentUser?logout:showAuth;
 }
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.add('hidden'),2600)}
-function hideAll(){['home','quiz','profile','auth','leaderboard'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
+function hideAll(){['home','quiz','profile','auth','leaderboard','social'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
 function showHome(){hideAll();document.getElementById('home').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
 function showSection(id){showHome();setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}),50)}
 function showProfile(){if(!currentUser){toast('Please sign in to view your saved profile.');showAuth();return}hideAll();document.getElementById('profile').classList.remove('hidden');renderProfile();window.scrollTo({top:0,behavior:'smooth'})}
 function showAuth(){hideAll();document.getElementById('auth').classList.remove('hidden');renderAuth('login')}
 function renderCategories(){
- document.getElementById('categoryGrid').innerHTML=categories.map(c=>`<button class="category" onclick="startQuiz('${c.id}')"><div class="icon">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p><small>${banks[c.id].length} questions</small></button>`).join('');
+ document.getElementById('categoryGrid').innerHTML=categories.map(c=>{
+  const topics=topicLibrary[c.id]||[];
+  return `<article class="category"><div class="icon">${c.icon}</div><h3>${c.name}</h3><p>${c.desc}</p><small>${banks[c.id].length} questions · ${topics.length} subtopics</small><button class="primary category-launch" onclick="startQuiz('${c.id}')">Play ${c.name} quiz →</button><details class="topic-details"><summary>Explore ${topics.length} topics</summary><div class="topic-tags">${topics.map(topic=>`<span class="topic-tag">${topic}</span>`).join('')}</div></details></article>`;
+ }).join('');
+ const count=document.getElementById('topicCount');if(count)count.textContent=topicCount+'+';
 }
 function renderAuth(mode,message=''){
   const el=document.getElementById('authContent');
@@ -449,10 +4547,13 @@ async function logout(){
 }
 
 function startQuiz(category,daily=false){
- const source=(banks[category]||banks.mixed).slice();
+ const selectedDifficulty=document.getElementById('difficultySelect')?.value||'all';
+ let source=(banks[category]||banks.mixed).slice();
+ if(!daily && selectedDifficulty!=='all') source=source.filter(q=>q[4]===selectedDifficulty);
+ if(!source.length){toast('No questions at this level in this topic yet. Try All levels.');return}
  let questions=source.sort(()=>Math.random()-.5);
  if(!daily && questions.length>10)questions=questions.slice(0,10);
- state={category,questions,index:0,score:0,correct:0,answered:false,daily};
+ state={category,questions,index:0,score:0,correct:0,answered:false,daily,difficulty:selectedDifficulty};
  hideAll();document.getElementById('quiz').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});renderQuestion();
 }
 function startDaily(){
@@ -467,24 +4568,29 @@ function renderQuestion(){
  document.getElementById('scoreLabel').textContent=`${state.score} XP`;
  document.getElementById('progressBar').style.width=`${(state.index/total)*100}%`;
  document.getElementById('quizContent').innerHTML=`<div class="quiz-card">
- <div class="qmeta">QUESTION ${state.index+1} OF ${total} · ${state.category.toUpperCase()} <span class="difficulty">${item[4]}</span></div>
+ <div class="qmeta">QUESTION ${state.index+1} OF ${total} · ${state.category.toUpperCase()} <span class="difficulty ${item[4]}">${item[4]==="expert"?"EXPERT":item[4].toUpperCase()}</span></div>
  <h2>${item[0]}</h2>
  <div class="options">${item[1].map((x,i)=>`<button class="option" onclick="answer(${i})"><span class="letter">${String.fromCharCode(65+i)}</span><span>${x}</span></button>`).join('')}</div>
- <div id="feedback"></div><div class="quiz-footer"><span>${state.score} XP earned</span><button id="nextBtn" class="primary hidden" onclick="nextQuestion()">Next question →</button></div></div>`;
+ <div id="feedback"></div><div class="quiz-footer"><span>${state.score} XP earned</span><span id="answerTimer" class="timer-pill">⏱ 20s</span><button id="nextBtn" class="primary hidden" onclick="nextQuestion()">Next question →</button></div></div>`;
  state.answered=false;
+ startAnswerTimer();
+}
+function startAnswerTimer(){
+ clearInterval(answerTimer);const configured=Number(document.getElementById('timerSelect')?.value||20);secondsLeft=configured;const el=document.getElementById('answerTimer');if(!el)return;if(!configured){el.textContent='⏱ No timer';return;}el.textContent='⏱ '+secondsLeft+'s';answerTimer=setInterval(()=>{secondsLeft--;if(el)el.textContent='⏱ '+secondsLeft+'s';if(secondsLeft<=0){clearInterval(answerTimer);answer(-1);}},1000);
 }
 function answer(choice){
- if(state.answered)return;state.answered=true;
+ if(state.answered)return;state.answered=true;clearInterval(answerTimer);
  const item=state.questions[state.index],opts=document.querySelectorAll('.option');
  opts.forEach((el,i)=>{el.disabled=true;if(i===item[2])el.classList.add('correct');if(i===choice&&choice!==item[2])el.classList.add('wrong')});
  const correct=choice===item[2];let gain=0;
- if(correct){gain=item[4]==='hard'?150:item[4]==='medium'?120:100;state.score+=gain;state.correct++}
+ if(correct){gain=item[4]==='expert'?250:item[4]==='hard'?150:item[4]==='medium'?120:100;state.score+=gain;state.correct++;profile.tokens=(profile.tokens||0)+5+(secondsLeft>0?Math.min(5,Math.floor(secondsLeft/4)):0)}
  document.getElementById('scoreLabel').textContent=`${state.score} XP`;
- document.getElementById('feedback').innerHTML=`<div class="feedback"><b>${correct?'Correct! +'+gain+' XP':'Not quite.'}</b> ${item[3]}</div>`;
+ document.getElementById('feedback').innerHTML=`<div class="feedback"><b>${correct?'Correct! +'+gain+' XP · tokens earned':'Not quite.'}</b> ${item[3]}</div>`;
  document.getElementById('nextBtn').classList.remove('hidden');document.getElementById('progressBar').style.width=`${((state.index+1)/state.questions.length)*100}%`;
 }
 function nextQuestion(){state.index++;if(state.index>=state.questions.length){finishQuiz();return}renderQuestion()}
 function finishQuiz(){
+ clearInterval(answerTimer);
  const total=state.questions.length,pct=Math.round(state.correct/total*100);
  if(state.daily){
   profile.dailyDone=new Date().toISOString().slice(0,10);state.score+=250;
@@ -514,22 +4620,35 @@ function checkBadges(){badgeDefs.forEach(b=>{if(b.ok(profile)&&!profile.badges.i
 function renderProfile(){
  const pct=profile.answered?Math.round(profile.correct/profile.answered*100):0;
  document.getElementById('profileContent').innerHTML=`<div class="profile-grid">
- <div class="panel"><div class="profile-card"><div class="avatar">${profile.name?.[0]?.toUpperCase()||'W'}</div><div><h2>${escapeHtml(profile.name)}</h2><p>${profile.email||'Guest profile'}</p><strong>Level ${level()} · ${profile.xp} XP</strong><div class="levelbar"><i style="width:${levelProgress()}%"></i></div></div></div>
+ <div class="panel"><div class="profile-card"><div class="avatar">${profile.avatar||'🌍'}</div><div><h2>${escapeHtml(profile.username||profile.name)}</h2><p>${profile.email||'Guest profile'}</p><strong>Level ${level()} · ${profile.xp} XP · <span class="token-pill">🪙 ${profile.tokens||0} WorldWise Tokens</span></strong><div class="levelbar"><i style="width:${levelProgress()}%"></i></div></div></div>
  <div class="mini-stats" style="margin-top:20px"><div class="mini"><b>${profile.quizzes}</b><span>QUIZZES</span></div><div class="mini"><b>${profile.answered}</b><span>ANSWERED</span></div><div class="mini"><b>${pct}%</b><span>ACCURACY</span></div></div>
  <div class="actions"><button class="primary" onclick="startQuiz('mixed')">Play now</button><button class="secondary" onclick="startDaily()">Daily challenge</button></div></div>
- <div class="panel"><h3 style="margin-top:0">Achievements</h3><div class="badges">${badgeDefs.map(b=>{const ok=profile.badges.includes(b.id);return `<div class="badge ${ok?'':'locked'}"><div>${b.icon}</div><b>${b.name}</b><span>${b.desc}</span></div>`}).join('')}</div></div>
+ <div class="panel"><h3 style="margin-top:0">Achievements (${badgeDefs.length})</h3><p class="muted">${profile.badges.length} unlocked so far.</p><div class="badges">${badgeDefs.map(b=>{const ok=profile.badges.includes(b.id);return `<div class="badge ${ok?'':'locked'}"><div>${b.icon}</div><b>${b.name}</b><span>${b.desc}</span></div>`}).join('')}</div></div>
  </div>
+ <div class="upgrade-grid" style="margin-top:16px"><div class="upgrade-card"><h3>🎭 Customize your player</h3><label>Cool username</label><input id="usernameEdit" maxlength="18" value="${escapeHtml(profile.username||profile.name)}" placeholder="Choose a display name"><div class="theme-palette">${avatarChoices.map(a=>`<button class="avatar-choice ${a===(profile.avatar||'🌍')?'selected':''}" onclick="chooseAvatar('${a}')">${a}</button>`).join('')}</div><button class="primary" onclick="savePlayerStyle()">Save player style</button></div><div class="upgrade-card"><h3>🎨 Choose your WorldWise colors</h3><p>Pick a look for your game.</p><div class="theme-palette">${Object.keys(palettes).map(k=>`<button class="theme-dot" title="${k}" style="background:${palettes[k][2]}" onclick="applyPalette('${k}')"></button>`).join('')}</div><h3 style="margin-top:18px">🪙 Token wallet</h3><p>You have <b class="token-pill">${profile.tokens||0} WorldWise Tokens</b>. Earn tokens by answering correctly. Tokens are free game points and cannot be cashed out.</p></div></div>
  <div class="section" style="padding-bottom:20px"><div class="section-head"><div><h2 style="font-size:25px">Topic progress</h2><p>How many rounds you have completed in each topic.</p></div></div>
  <div class="categories">${categories.map(c=>`<div class="category"><div class="icon">${c.icon}</div><h3>${c.name}</h3><p>${profile.topicStats[c.id]||0} rounds completed</p></div>`).join('')}</div></div>
  <div class="panel"><h3 style="margin-top:0">Account</h3><p style="color:var(--muted)">Your account uses Supabase authentication. Your profile and quiz statistics are synced to your account so you can access them when you sign in on another device.</p><button class="danger" onclick="logout()">Sign out</button></div>`;
 }
+function chooseAvatar(a){profile.avatar=a;renderProfile()}
+function savePlayerStyle(){const v=(document.getElementById('usernameEdit')?.value||'').trim();if(v.length<3){toast('Choose a username with at least 3 characters.');return}profile.username=v;profile.name=v;saveProfile();renderProfile();toast('Player style saved!')}
+function applyPalette(name){const c=palettes[name];document.documentElement.style.setProperty('--bg',c[0]);document.documentElement.style.setProperty('--panel',c[1]);document.documentElement.style.setProperty('--accent',c[2]);document.documentElement.style.setProperty('--accent2',c[3]);localStorage.setItem('worldwise_palette',name);}
+function restorePalette(){const n=localStorage.getItem('worldwise_palette');if(n&&palettes[n])applyPalette(n)}
+function showLeaderboard(){hideAll();document.getElementById('leaderboard').classList.remove('hidden');renderLeaderboard();window.scrollTo(0,0)}
+function showSocial(){hideAll();document.getElementById('social').classList.remove('hidden');renderSocial();window.scrollTo(0,0)}
+function renderSocial(){const friends=JSON.parse(localStorage.getItem('ww_friends')||'[]');const msgs=JSON.parse(localStorage.getItem('ww_local_chat')||'[]');document.getElementById('friendList').innerHTML=friends.length?friends.map((f,i)=>`<div class="friend-row">🧑 ${escapeHtml(f)} <button class="danger" onclick="removeFriend(${i})">Remove</button></div>`).join(''):'<p class="muted">No local friends added yet.</p>';document.getElementById('chatLog').innerHTML=msgs.length?msgs.map(m=>`<div class="chat-message">${escapeHtml(m.text)}<small>${escapeHtml(m.from)} · ${escapeHtml(m.time)}</small></div>`).join(''):'<p class="muted">No local messages yet.</p>'}
+function addFriend(){const el=document.getElementById('friendInput');const name=(el.value||'').trim();if(name.length<3){toast('Enter a username with at least 3 characters.');return}const a=JSON.parse(localStorage.getItem('ww_friends')||'[]');if(a.some(x=>x.toLowerCase()===name.toLowerCase())){toast('That name is already on your list.');return}a.push(name);localStorage.setItem('ww_friends',JSON.stringify(a));el.value='';renderSocial()}
+function removeFriend(i){const a=JSON.parse(localStorage.getItem('ww_friends')||'[]');a.splice(i,1);localStorage.setItem('ww_friends',JSON.stringify(a));renderSocial()}
+function sendLocalMessage(){const el=document.getElementById('chatInput');const t=(el.value||'').trim();if(!t)return;const a=JSON.parse(localStorage.getItem('ww_local_chat')||'[]');a.push({text:t,from:profile.username||profile.name,time:new Date().toLocaleString()});localStorage.setItem('ww_local_chat',JSON.stringify(a.slice(-50)));el.value='';renderSocial()}
+function clearLocalChat(){localStorage.removeItem('ww_local_chat');renderSocial()}
+function toggleMusic(){if(musicOn){clearInterval(musicLoop);musicOn=false;document.getElementById('musicBtn').textContent='♫ Music: Off';return}try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();musicOn=true;document.getElementById('musicBtn').textContent='♫ Music: On';let step=0;const scales=[[261.63,329.63,392,523.25],[220,261.63,329.63,440],[293.66,349.23,440,587.33]];musicLoop=setInterval(()=>{if(!musicOn)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=scales[Math.floor(step/8)%scales.length][step%4];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.03);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.38);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.4);step++},430)}catch(e){toast('Audio is unavailable in this browser.')}}
 function renderLeaderboard(){
  const saved=JSON.parse(localStorage.getItem('worldwise_demo_players')||'[]');
- const list=[{name:profile.name,xp:profile.xp},...saved].sort((a,b)=>b.xp-a.xp).slice(0,10);
+ const list=[{name:profile.username||profile.name,xp:profile.xp},...saved].sort((a,b)=>b.xp-a.xp).slice(0,10);
  document.getElementById('leaderboardContent').innerHTML=`<table class="leaderboard"><thead><tr><th>#</th><th>Player</th><th>XP</th><th>Level</th></tr></thead><tbody>${list.map((p,i)=>`<tr><td class="rank">${i+1}</td><td>${escapeHtml(p.name)}</td><td>${p.xp}</td><td>${Math.floor(p.xp/500)+1}</td></tr>`).join('')}</tbody></table>`;
 }
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-renderCategories();updateAuthNav();renderLeaderboard();
+renderCategories();restorePalette();updateAuthNav();renderLeaderboard();
 async function restoreWorldWiseSession(){
   const {data,error}=await supabaseClient.auth.getSession();
   if(error){console.error('Could not restore session:',error);return}
