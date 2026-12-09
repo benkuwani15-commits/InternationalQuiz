@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WorldWise V4 — Know More. Go Further.</title>
-<meta name="description" content="WorldWise V4 — a global knowledge game covering 156 learning topics across geography, culture, history, science, sports, food, wildlife and more.">
+<title>WorldWise V5 — Explore. Learn. Compete.</title>
+<meta name="description" content="WorldWise V5 — a global knowledge game covering 156 learning topics across geography, culture, history, science, sports, food, wildlife and more.">
 <style>
 :root{--bg:#07111f;--panel:#0d1b2d;--panel2:#10243b;--text:#f5f8ff;--muted:#8ea1b8;--line:rgba(255,255,255,.09);--accent:#54d6c8;--accent2:#7c6cff;--gold:#f5c76a;--danger:#ff6b7a;--shadow:0 24px 70px rgba(0,0,0,.3);--radius:24px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 10%,rgba(84,214,200,.09),transparent 28%),radial-gradient(circle at 15% 30%,rgba(124,108,255,.12),transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -35,16 +35,43 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
 /* WorldWise arcade upgrades */
 .theme-palette{display:flex;gap:8px;flex-wrap:wrap}.theme-dot{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.65);cursor:pointer}.upgrade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.upgrade-card{padding:18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025)}.upgrade-card h3{margin:0 0 8px}.upgrade-card p,.muted{color:var(--muted);font-size:13px;line-height:1.5}.upgrade-card input,.upgrade-card select,.upgrade-card textarea{width:100%;margin:7px 0;padding:11px;border-radius:11px;border:1px solid var(--line);background:#12243a;color:var(--text)}.timer-pill{font-weight:900;color:var(--gold);border:1px solid rgba(245,199,106,.3);border-radius:999px;padding:7px 12px}.token-pill{color:#ffe08a;font-weight:900}.friend-list,.chat-log{display:grid;gap:8px;margin:12px 0}.friend-row,.chat-message{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}.chat-log{max-height:190px;overflow:auto}.chat-message small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.avatar-choice{font-size:25px;padding:7px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04)}.avatar-choice.selected{border-color:var(--accent);background:rgba(84,214,200,.12)}
+.bg-choice{padding:9px 12px;border:1px solid var(--line);border-radius:12px;color:var(--text);font-weight:700;background:rgba(255,255,255,.06)}.bg-choice:hover{border-color:var(--accent)}.background-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.background-controls input[type=color]{width:48px;height:40px;padding:3px;border:1px solid var(--line);border-radius:10px;background:transparent}.background-controls input[type=file]{max-width:100%;font-size:12px;color:var(--muted)}
 @media(max-width:600px){.upgrade-grid{grid-template-columns:1fr}}
+/* WorldWise V5 World Explorer */
+.country-card{padding:17px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(84,214,200,.075),rgba(255,255,255,.018));min-width:0;transition:.2s}
+.country-card:hover{transform:translateY(-2px);border-color:rgba(84,214,200,.35)}
+.country-card .flag{font-size:32px;line-height:1.2}.country-card h3{margin:9px 0 5px}.country-card p{font-size:12px;color:var(--muted);line-height:1.5;margin:4px 0}.country-card .country-detail{margin-top:11px;padding:11px;border-radius:12px;background:rgba(255,255,255,.045);font-size:12px;line-height:1.65;color:var(--muted)}
+.country-card button{margin-top:10px}.country-count{margin:14px 0 0}
+
+/* WorldWise V5 colour boost: brighter, varied accents while keeping text readable */
+:root{--accent:#35e0c1;--accent2:#a78bfa;--gold:#ffd166;--danger:#ff718d}
+body{background:radial-gradient(ellipse at 8% 8%,rgba(255,92,138,.16),transparent 26%),radial-gradient(ellipse at 88% 12%,rgba(53,224,193,.15),transparent 27%),radial-gradient(ellipse at 55% 78%,rgba(113,104,255,.13),transparent 32%),var(--bg)}
+.logo{background:linear-gradient(135deg,#35e0c1,#60a5fa 52%,#c084fc)}
+.primary{background:linear-gradient(110deg,#35e0c1,#60a5fa 55%,#a78bfa);box-shadow:0 12px 30px rgba(96,165,250,.2)}
+.navlinks button:hover,.navbtn:hover{border-color:rgba(167,139,250,.65);background:rgba(167,139,250,.1)}
+.stat:nth-child(4n+1){background:linear-gradient(145deg,rgba(53,224,193,.15),rgba(255,255,255,.02));border-color:rgba(53,224,193,.25)}
+.stat:nth-child(4n+2){background:linear-gradient(145deg,rgba(96,165,250,.16),rgba(255,255,255,.02));border-color:rgba(96,165,250,.25)}
+.stat:nth-child(4n+3){background:linear-gradient(145deg,rgba(192,132,252,.16),rgba(255,255,255,.02));border-color:rgba(192,132,252,.25)}
+.stat:nth-child(4n){background:linear-gradient(145deg,rgba(255,209,102,.14),rgba(255,255,255,.02));border-color:rgba(255,209,102,.24)}
+.category:nth-child(4n+1){background:linear-gradient(145deg,rgba(53,224,193,.14),rgba(255,255,255,.02));border-color:rgba(53,224,193,.25)}
+.category:nth-child(4n+2){background:linear-gradient(145deg,rgba(96,165,250,.15),rgba(255,255,255,.02));border-color:rgba(96,165,250,.25)}
+.category:nth-child(4n+3){background:linear-gradient(145deg,rgba(192,132,252,.15),rgba(255,255,255,.02));border-color:rgba(192,132,252,.25)}
+.category:nth-child(4n){background:linear-gradient(145deg,rgba(255,126,153,.14),rgba(255,255,255,.02));border-color:rgba(255,126,153,.24)}
+.category:nth-child(4n+1) small{color:#53e8cb}.category:nth-child(4n+2) small{color:#7db8ff}.category:nth-child(4n+3) small{color:#c7a0ff}.category:nth-child(4n) small{color:#ff9ab0}
+.country-card:nth-child(4n+1){background:linear-gradient(145deg,rgba(53,224,193,.14),rgba(13,27,45,.5))}.country-card:nth-child(4n+2){background:linear-gradient(145deg,rgba(96,165,250,.16),rgba(13,27,45,.5))}.country-card:nth-child(4n+3){background:linear-gradient(145deg,rgba(192,132,252,.16),rgba(13,27,45,.5))}.country-card:nth-child(4n){background:linear-gradient(145deg,rgba(255,126,153,.15),rgba(13,27,45,.5))}
+.badge:nth-child(4n+1){border-color:rgba(53,224,193,.28);background:rgba(53,224,193,.06)}.badge:nth-child(4n+2){border-color:rgba(96,165,250,.28);background:rgba(96,165,250,.06)}.badge:nth-child(4n+3){border-color:rgba(192,132,252,.28);background:rgba(192,132,252,.06)}.badge:nth-child(4n){border-color:rgba(255,209,102,.26);background:rgba(255,209,102,.05)}
+.avatar{background:linear-gradient(135deg,#fb7185,#a78bfa,#60a5fa)}
+.progress i,.levelbar i{background:linear-gradient(90deg,#35e0c1,#60a5fa,#a78bfa,#fb7185)}
+.option:hover:not(:disabled){border-color:rgba(167,139,250,.65);background:rgba(167,139,250,.1)}
 </style>
 </head>
 <body>
 <div id="app">
 <header class="container">
 <nav>
-<a class="brand" href="#" onclick="showHome()"><span class="logo">W</span>WorldWise <span style="font-size:11px;color:var(--accent);letter-spacing:.08em">V4</span></a>
+<a class="brand" href="#" onclick="showHome()"><span class="logo">W</span>WorldWise <span style="font-size:11px;color:var(--accent);letter-spacing:.08em">V5</span></a>
 <div class="navlinks">
-<button onclick="showSection('categories')">Explore</button>
+<button onclick="showCountries()">Countries</button><button onclick="showSection('categories')">Topics</button>
 <button onclick="showProfile()">Profile</button>
 <button onclick="showSocial()">Friends</button><button onclick="showLeaderboard()">Leaderboard</button><button id="musicBtn" onclick="toggleMusic()">♫ Music: Off</button><button id="authNav" class="navbtn" onclick="showAuth()">Sign in</button>
 </div>
@@ -56,10 +83,10 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <div>
 <div class="eyebrow"><span class="dot"></span> The world's knowledge, one question at a time</div>
 <h1>How well do you <span class="gradient">know the world?</span></h1>
-<p>WorldWise V4 turns global knowledge into a game, with Easy, Medium, Hard and Expert challenges. Explore geography, capitals, flags, culture, history, food, wildlife, landmarks, languages, sports, currencies and more.</p>
+<p>WorldWise V5 turns global knowledge into a game, with Easy, Medium, Hard and Expert challenges. Explore geography, capitals, flags, culture, history, food, wildlife, landmarks, languages, sports, currencies and more.</p>
 <div class="actions">
 <button class="primary" onclick="startQuiz('mixed')">Start a challenge →</button>
-<button class="secondary" onclick="showSection('categories')">Explore topics</button>
+<button class="secondary" onclick="showCountries()">Explore countries</button><button class="secondary" onclick="showSection('categories')">Explore topics</button>
 <label class="difficulty-picker" for="timerSelect">Timer <select id="timerSelect" aria-label="Choose answer timer"><option value="15">15 sec</option><option value="20" selected>20 sec</option><option value="30">30 sec</option><option value="0">No timer</option></select></label>
 <label class="difficulty-picker" for="difficultySelect">Difficulty <select id="difficultySelect" aria-label="Choose quiz difficulty"><option value="all">All levels</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option><option value="expert">Expert</option></select></label>
 </div>
@@ -77,6 +104,14 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <div class="stat"><b>430+</b><span>Questions included</span></div>
 <div class="stat"><b>228+</b><span>Achievements</span></div>
 <div class="stat"><b>∞</b><span>Replayable quizzes</span></div>
+</section>
+
+<section id="countries" class="container section">
+<div class="section-head"><div><h2>🌍 World Explorer</h2><p>Search country profiles and discover capitals, regions, currencies, languages and quick facts.</p></div></div>
+<div class="panel">
+ <div class="toolbar"><input id="countrySearch" type="search" placeholder="Search country, capital or currency…" oninput="renderCountries()" aria-label="Search countries"><select id="continentFilter" onchange="renderCountries()" aria-label="Filter by region"><option value="all">All regions</option><option value="Africa">Africa</option><option value="Asia">Asia</option><option value="Europe">Europe</option><option value="North America">North America</option><option value="South America">South America</option><option value="Oceania">Oceania</option></select></div>
+ <div id="countryGrid" class="categories"></div><p id="countryCount" class="muted" aria-live="polite"></p>
+</div>
 </section>
 
 <section id="categories" class="container section">
@@ -121,7 +156,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <div class="auth panel" id="authContent"></div>
 </section></main>
 
-<footer class="container"><span>© 2026 WorldWise Arcade</span><span>Know more. Go further. 🌎</span></footer>
+<footer class="container"><span>© 2026 WorldWise V5 Arcade</span><span>Know more. Go further. 🌎</span></footer>
 </div>
 
 <div id="toast" class="toast hidden"></div>
@@ -4484,11 +4519,47 @@ function updateAuthNav(){
   b.onclick=currentUser?logout:showAuth;
 }
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.add('hidden'),2600)}
-function hideAll(){['home','quiz','profile','auth','leaderboard','social'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
+function hideAll(){['home','quiz','profile','auth','leaderboard','social','countries'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
 function showHome(){hideAll();document.getElementById('home').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
 function showSection(id){showHome();setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}),50)}
 function showProfile(){if(!currentUser){toast('Please sign in to view your saved profile.');showAuth();return}hideAll();document.getElementById('profile').classList.remove('hidden');renderProfile();window.scrollTo({top:0,behavior:'smooth'})}
 function showAuth(){hideAll();document.getElementById('auth').classList.remove('hidden');renderAuth('login')}
+const worldCountries=[
+{n:'Zambia',f:'🇿🇲',c:'Lusaka',r:'Africa',m:'Zambian kwacha (ZMW)',l:'English; seven major regional languages are used in education and administration',x:'Victoria Falls lies on the Zambia–Zimbabwe border.'},
+{n:'South Africa',f:'🇿🇦',c:'Pretoria (executive)',r:'Africa',m:'South African rand (ZAR)',l:'12 official languages',x:'South Africa has three capital cities: Pretoria, Cape Town and Bloemfontein.'},
+{n:'Kenya',f:'🇰🇪',c:'Nairobi',r:'Africa',m:'Kenyan shilling (KES)',l:'Swahili and English',x:'The Great Rift Valley passes through Kenya.'},
+{n:'Nigeria',f:'🇳🇬',c:'Abuja',r:'Africa',m:'Nigerian naira (NGN)',l:'English and many regional languages',x:'Nigeria is Africa’s most populous country.'},
+{n:'Egypt',f:'🇪🇬',c:'Cairo',r:'Africa',m:'Egyptian pound (EGP)',l:'Arabic',x:'The Nile flows through Egypt.'},
+{n:'Morocco',f:'🇲🇦',c:'Rabat',r:'Africa',m:'Moroccan dirham (MAD)',l:'Arabic and Amazigh; French is also widely used',x:'Morocco has coastlines on both the Atlantic Ocean and Mediterranean Sea.'},
+{n:'Ghana',f:'🇬🇭',c:'Accra',r:'Africa',m:'Ghanaian cedi (GHS)',l:'English and many Ghanaian languages',x:'Lake Volta is one of the world’s largest artificial lakes by surface area.'},
+{n:'Japan',f:'🇯🇵',c:'Tokyo',r:'Asia',m:'Japanese yen (JPY)',l:'Japanese',x:'Japan is an island country in East Asia.'},
+{n:'China',f:'🇨🇳',c:'Beijing',r:'Asia',m:'Renminbi (yuan)',l:'Mandarin Chinese',x:'The Great Wall is a historic series of fortifications.'},
+{n:'India',f:'🇮🇳',c:'New Delhi',r:'Asia',m:'Indian rupee (INR)',l:'Hindi, English and many other languages',x:'The Taj Mahal is in Agra, India.'},
+{n:'South Korea',f:'🇰🇷',c:'Seoul',r:'Asia',m:'South Korean won (KRW)',l:'Korean',x:'Hangul is the Korean writing system.'},
+{n:'Saudi Arabia',f:'🇸🇦',c:'Riyadh',r:'Asia',m:'Saudi riyal (SAR)',l:'Arabic',x:'The country contains the cities of Mecca and Medina.'},
+{n:'France',f:'🇫🇷',c:'Paris',r:'Europe',m:'Euro (EUR)',l:'French',x:'The Eiffel Tower is in Paris.'},
+{n:'Italy',f:'🇮🇹',c:'Rome',r:'Europe',m:'Euro (EUR)',l:'Italian',x:'Rome contains the independent state of Vatican City.'},
+{n:'United Kingdom',f:'🇬🇧',c:'London',r:'Europe',m:'Pound sterling (GBP)',l:'English and other regional languages',x:'The UK is made up of England, Scotland, Wales and Northern Ireland.'},
+{n:'Germany',f:'🇩🇪',c:'Berlin',r:'Europe',m:'Euro (EUR)',l:'German',x:'Germany is a federal country made up of 16 states.'},
+{n:'Spain',f:'🇪🇸',c:'Madrid',r:'Europe',m:'Euro (EUR)',l:'Spanish and regional languages',x:'Spain is home to the Sagrada Família.'},
+{n:'United States',f:'🇺🇸',c:'Washington, D.C.',r:'North America',m:'United States dollar (USD)',l:'English is the most widely used language',x:'The country has 50 states.'},
+{n:'Canada',f:'🇨🇦',c:'Ottawa',r:'North America',m:'Canadian dollar (CAD)',l:'English and French',x:'Canada has the world’s longest coastline.'},
+{n:'Mexico',f:'🇲🇽',c:'Mexico City',r:'North America',m:'Mexican peso (MXN)',l:'Spanish and Indigenous languages',x:'Ancient Maya and Aztec civilizations developed in this region.'},
+{n:'Brazil',f:'🇧🇷',c:'Brasília',r:'South America',m:'Brazilian real (BRL)',l:'Portuguese',x:'The Amazon rainforest covers a large part of Brazil.'},
+{n:'Argentina',f:'🇦🇷',c:'Buenos Aires',r:'South America',m:'Argentine peso (ARS)',l:'Spanish',x:'Aconcagua, the highest mountain outside Asia, is in Argentina.'},
+{n:'Australia',f:'🇦🇺',c:'Canberra',r:'Oceania',m:'Australian dollar (AUD)',l:'English is the most widely used language',x:'The Great Barrier Reef is off Australia’s northeast coast.'},
+{n:'New Zealand',f:'🇳🇿',c:'Wellington',r:'Oceania',m:'New Zealand dollar (NZD)',l:'English, Māori and New Zealand Sign Language',x:'The Māori name for New Zealand is Aotearoa.'}
+];
+function renderCountries(){
+ const grid=document.getElementById('countryGrid');if(!grid)return;
+ const q=(document.getElementById('countrySearch')?.value||'').trim().toLowerCase();
+ const region=document.getElementById('continentFilter')?.value||'all';
+ const found=worldCountries.filter(c=>(region==='all'||c.r===region)&&[c.n,c.c,c.r,c.m,c.l,c.x].join(' ').toLowerCase().includes(q));
+ grid.innerHTML=found.map(c=>{const i=worldCountries.indexOf(c);return `<article class="country-card"><div class="flag" aria-hidden="true">${c.f}</div><h3>${escapeHtml(c.n)}</h3><p>${escapeHtml(c.r)} · Capital: ${escapeHtml(c.c)}</p><button class="secondary" aria-expanded="false" aria-controls="countryDetail${i}" onclick="toggleCountryDetail(${i},this)">View country facts</button><div class="country-detail hidden" id="countryDetail${i}"><b>Currency:</b> ${escapeHtml(c.m)}<br><b>Languages:</b> ${escapeHtml(c.l)}<br><b>Quick fact:</b> ${escapeHtml(c.x)}</div></article>`}).join('')||'<p class="muted">No countries match your search. Try another name or region.</p>';
+ const count=document.getElementById('countryCount');if(count)count.textContent=`Showing ${found.length} of ${worldCountries.length} country profiles in this starter library.`;
+}
+function toggleCountryDetail(i,button){const panel=document.getElementById('countryDetail'+i);if(!panel)return;const opening=panel.classList.contains('hidden');panel.classList.toggle('hidden');button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'Hide country facts':'View country facts'}
+
 function renderCategories(){
  document.getElementById('categoryGrid').innerHTML=categories.map(c=>{
   const topics=topicLibrary[c.id]||[];
@@ -4625,7 +4696,7 @@ function renderProfile(){
  <div class="actions"><button class="primary" onclick="startQuiz('mixed')">Play now</button><button class="secondary" onclick="startDaily()">Daily challenge</button></div></div>
  <div class="panel"><h3 style="margin-top:0">Achievements (${badgeDefs.length})</h3><p class="muted">${profile.badges.length} unlocked so far.</p><div class="badges">${badgeDefs.map(b=>{const ok=profile.badges.includes(b.id);return `<div class="badge ${ok?'':'locked'}"><div>${b.icon}</div><b>${b.name}</b><span>${b.desc}</span></div>`}).join('')}</div></div>
  </div>
- <div class="upgrade-grid" style="margin-top:16px"><div class="upgrade-card"><h3>🎭 Customize your player</h3><label>Cool username</label><input id="usernameEdit" maxlength="18" value="${escapeHtml(profile.username||profile.name)}" placeholder="Choose a display name"><div class="theme-palette">${avatarChoices.map(a=>`<button class="avatar-choice ${a===(profile.avatar||'🌍')?'selected':''}" onclick="chooseAvatar('${a}')">${a}</button>`).join('')}</div><button class="primary" onclick="savePlayerStyle()">Save player style</button></div><div class="upgrade-card"><h3>🎨 Choose your WorldWise colors</h3><p>Pick a look for your game.</p><div class="theme-palette">${Object.keys(palettes).map(k=>`<button class="theme-dot" title="${k}" style="background:${palettes[k][2]}" onclick="applyPalette('${k}')"></button>`).join('')}</div><h3 style="margin-top:18px">🪙 Token wallet</h3><p>You have <b class="token-pill">${profile.tokens||0} WorldWise Tokens</b>. Earn tokens by answering correctly. Tokens are free game points and cannot be cashed out.</p></div></div>
+ <div class="upgrade-grid" style="margin-top:16px"><div class="upgrade-card"><h3>🎭 Customize your player</h3><label>Cool username</label><input id="usernameEdit" maxlength="18" value="${escapeHtml(profile.username||profile.name)}" placeholder="Choose a display name"><div class="theme-palette">${avatarChoices.map(a=>`<button class="avatar-choice ${a===(profile.avatar||'🌍')?'selected':''}" onclick="chooseAvatar('${a}')">${a}</button>`).join('')}</div><button class="primary" onclick="savePlayerStyle()">Save player style</button></div><div class="upgrade-card"><h3>🎨 Choose your WorldWise colors</h3><p>Pick a look for your game.</p><div class="theme-palette">${Object.keys(palettes).map(k=>`<button class="theme-dot" title="${k}" style="background:${palettes[k][2]}" onclick="applyPalette('${k}')"></button>`).join('')}</div><h3 style="margin-top:18px">🖼️ Customize your background</h3><p>Choose a preset, pick your own colour, or upload a picture from your device.</p><div class="background-controls"><button class="bg-choice" onclick="applyBackground('aurora')">🌌 Aurora</button><button class="bg-choice" onclick="applyBackground('sunset')">🌅 Sunset</button><button class="bg-choice" onclick="applyBackground('ocean')">🌊 Ocean</button><button class="bg-choice" onclick="applyBackground('space')">🚀 Space</button><button class="bg-choice" onclick="applyBackground('plain')">◼ Plain</button></div><label for="customBgColor">Custom background colour</label><div class="background-controls"><input id="customBgColor" type="color" value="#101d35" onchange="applyCustomBackgroundColor(this.value)"><button class="bg-choice" onclick="resetBackground()">Reset background</button></div><label for="customBgImage">Upload your own background image</label><div class="background-controls"><input id="customBgImage" type="file" accept="image/png,image/jpeg,image/webp" onchange="uploadBackgroundImage(event)"></div><p class="muted">Your background choice is saved on this device.</p><h3 style="margin-top:18px">🪙 Token wallet</h3><p>You have <b class="token-pill">${profile.tokens||0} WorldWise Tokens</b>. Earn tokens by answering correctly. Tokens are free game points and cannot be cashed out.</p></div></div>
  <div class="section" style="padding-bottom:20px"><div class="section-head"><div><h2 style="font-size:25px">Topic progress</h2><p>How many rounds you have completed in each topic.</p></div></div>
  <div class="categories">${categories.map(c=>`<div class="category"><div class="icon">${c.icon}</div><h3>${c.name}</h3><p>${profile.topicStats[c.id]||0} rounds completed</p></div>`).join('')}</div></div>
  <div class="panel"><h3 style="margin-top:0">Account</h3><p style="color:var(--muted)">Your account uses Supabase authentication. Your profile and quiz statistics are synced to your account so you can access them when you sign in on another device.</p><button class="danger" onclick="logout()">Sign out</button></div>`;
@@ -4634,6 +4705,13 @@ function chooseAvatar(a){profile.avatar=a;renderProfile()}
 function savePlayerStyle(){const v=(document.getElementById('usernameEdit')?.value||'').trim();if(v.length<3){toast('Choose a username with at least 3 characters.');return}profile.username=v;profile.name=v;saveProfile();renderProfile();toast('Player style saved!')}
 function applyPalette(name){const c=palettes[name];document.documentElement.style.setProperty('--bg',c[0]);document.documentElement.style.setProperty('--panel',c[1]);document.documentElement.style.setProperty('--accent',c[2]);document.documentElement.style.setProperty('--accent2',c[3]);localStorage.setItem('worldwise_palette',name);}
 function restorePalette(){const n=localStorage.getItem('worldwise_palette');if(n&&palettes[n])applyPalette(n)}
+const backgroundPresets={aurora:'radial-gradient(ellipse at 12% 10%,rgba(53,224,193,.28),transparent 35%),radial-gradient(ellipse at 88% 18%,rgba(167,139,250,.30),transparent 38%),linear-gradient(135deg,#07111f,#172b49 55%,#10152d)',sunset:'radial-gradient(ellipse at 15% 10%,rgba(255,180,110,.34),transparent 38%),radial-gradient(ellipse at 90% 25%,rgba(240,108,155,.30),transparent 40%),linear-gradient(135deg,#211329,#42223d 60%,#17152c)',ocean:'radial-gradient(ellipse at 10% 20%,rgba(56,189,248,.27),transparent 38%),radial-gradient(ellipse at 90% 75%,rgba(45,212,191,.22),transparent 40%),linear-gradient(135deg,#061827,#0d3550 60%,#092b37)',space:'radial-gradient(circle at 20% 15%,rgba(167,139,250,.25),transparent 24%),radial-gradient(circle at 80% 65%,rgba(96,165,250,.25),transparent 28%),linear-gradient(135deg,#090b20,#1d1742 55%,#101a35)',plain:'#101d35'};
+function applyBackground(name){if(!backgroundPresets[name])return;document.body.style.background=backgroundPresets[name];localStorage.setItem('worldwise_background',JSON.stringify({type:'preset',name}));}
+function applyCustomBackgroundColor(color){if(!/^#[0-9a-f]{6}$/i.test(color))return;document.body.style.background=color;localStorage.setItem('worldwise_background',JSON.stringify({type:'color',value:color}));}
+function uploadBackgroundImage(event){const file=event.target.files&&event.target.files[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)){toast('Please choose a JPG, PNG or WEBP image.');return}if(file.size>2*1024*1024){toast('Please choose an image smaller than 2 MB.');return}const reader=new FileReader();reader.onload=()=>{const data=String(reader.result);document.body.style.backgroundImage=`linear-gradient(rgba(5,12,25,.48),rgba(5,12,25,.58)),url("${data}")`;document.body.style.backgroundSize='cover';document.body.style.backgroundPosition='center';document.body.style.backgroundAttachment='fixed';try{localStorage.setItem('worldwise_background',JSON.stringify({type:'image',value:data}))}catch(e){toast('This image is too large to save. Try a smaller image.')}};reader.readAsDataURL(file)}
+function resetBackground(){document.body.style.background='';document.body.style.backgroundImage='';document.body.style.backgroundSize='';document.body.style.backgroundPosition='';document.body.style.backgroundAttachment='';localStorage.removeItem('worldwise_background')}
+function restoreBackground(){try{const b=JSON.parse(localStorage.getItem('worldwise_background')||'null');if(!b)return;if(b.type==='preset')applyBackground(b.name);else if(b.type==='color')applyCustomBackgroundColor(b.value);else if(b.type==='image'&&typeof b.value==='string'&&b.value.startsWith('data:image/')){document.body.style.backgroundImage=`linear-gradient(rgba(5,12,25,.48),rgba(5,12,25,.58)),url("${b.value}")`;document.body.style.backgroundSize='cover';document.body.style.backgroundPosition='center';document.body.style.backgroundAttachment='fixed'}}catch(e){localStorage.removeItem('worldwise_background')}}
+function showCountries(){hideAll();document.getElementById('countries').classList.remove('hidden');renderCountries();window.scrollTo({top:0,behavior:'smooth'})}
 function showLeaderboard(){hideAll();document.getElementById('leaderboard').classList.remove('hidden');renderLeaderboard();window.scrollTo(0,0)}
 function showSocial(){hideAll();document.getElementById('social').classList.remove('hidden');renderSocial();window.scrollTo(0,0)}
 function renderSocial(){const friends=JSON.parse(localStorage.getItem('ww_friends')||'[]');const msgs=JSON.parse(localStorage.getItem('ww_local_chat')||'[]');document.getElementById('friendList').innerHTML=friends.length?friends.map((f,i)=>`<div class="friend-row">🧑 ${escapeHtml(f)} <button class="danger" onclick="removeFriend(${i})">Remove</button></div>`).join(''):'<p class="muted">No local friends added yet.</p>';document.getElementById('chatLog').innerHTML=msgs.length?msgs.map(m=>`<div class="chat-message">${escapeHtml(m.text)}<small>${escapeHtml(m.from)} · ${escapeHtml(m.time)}</small></div>`).join(''):'<p class="muted">No local messages yet.</p>'}
@@ -4648,7 +4726,7 @@ function renderLeaderboard(){
  document.getElementById('leaderboardContent').innerHTML=`<table class="leaderboard"><thead><tr><th>#</th><th>Player</th><th>XP</th><th>Level</th></tr></thead><tbody>${list.map((p,i)=>`<tr><td class="rank">${i+1}</td><td>${escapeHtml(p.name)}</td><td>${p.xp}</td><td>${Math.floor(p.xp/500)+1}</td></tr>`).join('')}</tbody></table>`;
 }
 function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-renderCategories();restorePalette();updateAuthNav();renderLeaderboard();
+renderCategories();renderCountries();restorePalette();restoreBackground();updateAuthNav();renderLeaderboard();
 async function restoreWorldWiseSession(){
   const {data,error}=await supabaseClient.auth.getSession();
   if(error){console.error('Could not restore session:',error);return}
